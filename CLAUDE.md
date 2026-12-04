@@ -62,7 +62,10 @@ js/
     ui.js           banners, Collected list, summary; LF.sound (muted by default)
     main.js         game loop, keyboard/touch/tilt input, camera, pause, finish/skip
 assets/
-  img/other/        linkedinphoto.jpg (profile photo, used on Home)
+  img/other/        linkedinphoto.jpg (profile photo, used on Home); the large original .png
+                    files here are git-ignored – use the web copies in img/about/
+  img/about/        ada-campus.jpg (About banner), shakh-design-instagram.jpg (screenshot,
+                    other people's usernames blurred), logos/ (trimmed, 160px high)
   img/projects/p1   p2   p3     project photos + video posters (poster-*.jpg, frames taken from the videos)
   video/p1  p2  p3              project videos (keep each file well under 100 MB)
   sounds/           game sounds: checkpoint.ogg, finish.ogg, lost.ogg (+ .mp3 for older iPhones)
@@ -168,6 +171,10 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
   local videos are H.264/AAC (plays on iPhone). YouTube embeds don't play from file://,
   only when served over http(s) (GitHub Pages).
 
+- About (step 8): ADA campus banner on top (photo left, fading to the right, title on the
+  right); a slowly scrolling logo strip (ADA, IYDP, Məkan İnşaat, HTML/CSS/JS, Python, React;
+  pauses on hover, static + swipeable with reduced motion); Shakh_Design Instagram
+  screenshot in a phone frame, sticky on the right ≥1000px, after Design on phones.
 - Play page (step 7): the six checkpoint texts live in play.html's summary list
   (#resume-list), copied from "Game checkpoints" in MELUMATLARIM.md. Edit them there only.
 

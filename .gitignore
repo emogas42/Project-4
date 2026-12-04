@@ -11,3 +11,6 @@ desktop.ini
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Large original images (web-sized copies live in assets/img/about/)
+assets/img/other/*.png

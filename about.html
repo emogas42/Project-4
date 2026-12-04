@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/about.css">
 </head>
-<body>
+<body class="page-about">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Navigation: bottom tab bar on mobile, top pill on desktop -->
@@ -45,7 +46,38 @@
 
 
   <main id="main" class="page about">
-    <h1 class="page-title">About</h1>
+    <!-- ADA campus banner: photo on the left, fading out to the right -->
+    <header class="about-hero">
+      <img class="about-hero__img" src="assets/img/about/ada-campus.jpg" width="1600" height="1064" alt="ADA University campus building with green glass walls">
+      <div class="about-hero__text">
+        <h1 class="page-title">About</h1>
+        <p class="about-hero__caption">ADA University campus</p>
+      </div>
+    </header>
+
+    <!-- Logos: scroll slowly sideways (pause on hover; still with reduced motion) -->
+    <section class="logo-strip" aria-label="Logos">
+      <div class="logo-strip__track">
+          <ul class="logo-strip__list">
+            <li class="logo-tile"><img src="assets/img/about/logos/ada.png" width="248" height="160" alt="ADA University" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/iydp.png" width="360" height="160" alt="IYDP – International Youth Dialogue Platform" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/mekan-insaat.png" width="142" height="160" alt="Məkan İnşaat" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/html-css-js.png" width="160" height="160" alt="HTML, CSS and JavaScript" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/python.png" width="160" height="160" alt="Python" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/react.png" width="600" height="160" alt="React" loading="lazy" decoding="async"></li>
+          </ul>
+          <ul class="logo-strip__list" aria-hidden="true">
+            <li class="logo-tile"><img src="assets/img/about/logos/ada.png" width="248" height="160" alt="" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/iydp.png" width="360" height="160" alt="" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/mekan-insaat.png" width="142" height="160" alt="" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/html-css-js.png" width="160" height="160" alt="" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/python.png" width="160" height="160" alt="" loading="lazy" decoding="async"></li>
+            <li class="logo-tile"><img src="assets/img/about/logos/react.png" width="600" height="160" alt="" loading="lazy" decoding="async"></li>
+          </ul>
+      </div>
+    </section>
+
+    <div class="about-layout">
 
     <!-- Education -->
     <section class="group" aria-labelledby="g-education">
@@ -182,6 +214,14 @@
       </div>
     </section>
 
+    <!-- Shakh_Design Instagram (right side on wide screens, after Design on phones) -->
+    <aside class="ig-aside" aria-labelledby="ig-title">
+      <a class="phone" href="https://www.instagram.com/shakh_design/" target="_blank" rel="noopener" aria-labelledby="ig-title">
+        <img src="assets/img/about/shakh-design-instagram.jpg" width="600" height="1311" alt="Screenshot of the Shakh_Design Instagram profile with polymer clay accessories" loading="lazy" decoding="async">
+      </a>
+      <p class="ig-aside__caption" id="ig-title">Shakh_Design on Instagram</p>
+    </aside>
+
     <!-- Now learning -->
     <section class="group" aria-labelledby="g-learning">
       <h2 class="group__header" id="g-learning">Now learning</h2>
@@ -227,6 +267,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer glass">
