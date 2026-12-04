@@ -74,7 +74,7 @@ Every page repeats the same markup blocks (copy them from `index.html`): skip li
 
 ## 3. Design direction – iOS "glass"
 
-Inspired by the iPhone / iOS glass interface: translucent frosted panels over a photo
+Inspired by the iPhone / iOS glass interface: translucent frosted panels over a calm
 background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 
 ### Background (decided in step 2–3; replaces the photo and live-sky ideas)
