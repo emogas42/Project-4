@@ -1,0 +1,78 @@
+/* ==========================================================================
+   pages/home.css – lock-screen Home page
+   ========================================================================== */
+
+/* ---- Lock-screen clock ---- */
+.lock {
+  padding-block: var(--space-5) var(--space-7);
+  text-align: center;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.3);
+}
+
+.lock__date {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+.lock__clock {
+  display: inline-block;
+  padding-inline: 0.12em;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-clock);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  cursor: grab;
+  touch-action: pan-y;       /* horizontal drag scrubs, vertical still scrolls */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lock__clock.is-dragging {
+  cursor: grabbing;
+}
+
+.lock__hint {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+/* ---- Profile card ---- */
+.profile {
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.profile .avatar {
+  margin: 0 auto var(--space-4);
+}
+
+.profile__name {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+}
+
+.profile__tagline {
+  margin-top: var(--space-2);
+  color: var(--text-2);
+}
+
+.profile__intro {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--glass-border);
+  font-size: var(--fs-md);
+  text-align: left;
+}
+
+/* ---- Notification stack ---- */
+.home-links {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}

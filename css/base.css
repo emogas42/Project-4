@@ -1,1 +1,108 @@
-/* base.css – reset, typography, page layout, wallpaper. */
+/* ==========================================================================
+   base.css – reset, typography, page layout
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--wp-fallback);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--on-wallpaper);
+  -webkit-font-smoothing: antialiased;
+  /* room for the floating tab bar (bottom on mobile) */
+  padding-top: calc(var(--space-5) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--tabbar-h) + var(--space-6) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  body {
+    /* tab bar moves to the top center */
+    padding-top: calc(96px + env(safe-area-inset-top));
+    padding-bottom: var(--space-6);
+  }
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--on-wallpaper);
+  outline-offset: 3px;
+}
+
+/* ---- Layout ---- */
+.page {
+  width: min(100% - 2 * var(--space-4), var(--content-w));
+  margin-inline: auto;
+}
+
+/* ---- Utilities ---- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--glass-solid);
+  color: var(--text);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

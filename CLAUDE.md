@@ -49,10 +49,12 @@ css/
   components.css    glass card, tab bar / nav, footer, buttons, sheet
   pages/            one small file per page, only if needed (home.css, about.css, ...)
 js/
-  main.js           nav active state, small shared helpers
+  wallpaper.js      live sky background (every page, load first)
+  main.js           nav active state, avatar fallback, small shared helpers
+  home.js           Home lock-screen clock + sky preview
   game/             gamified resume (play.html) files
 assets/
-  img/              wallpaper.jpg, profile photo
+  img/              profile.jpg
   img/projects/p1   p2   p3     project photos
   video/p1  p2  p3              project videos (keep each file well under 100 MB)
   sounds/           game sounds
@@ -61,6 +63,11 @@ assets/
 
 CSS load order on every page: `tokens.css` → `base.css` → `components.css` → `pages/<page>.css`.
 Use CSS custom properties from `tokens.css`; do not hard-code colors or radii in other files.
+Exception: `backdrop-filter` values are literal (Safari ignores `var()` in `-webkit-backdrop-filter`).
+Scripts (all `defer`): `wallpaper.js` → `main.js` → page script.
+
+Every page repeats the same markup blocks (copy them from `index.html`): skip link,
+`<nav class="tabbar glass">`, `<main id="main" class="page">`, `<footer class="site-footer glass">`.
 
 ---
 
@@ -69,10 +76,16 @@ Use CSS custom properties from `tokens.css`; do not hard-code colors or radii in
 Inspired by the iPhone / iOS glass interface: translucent frosted panels over a photo
 wallpaper, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 
-### Wallpaper
-- The background is the owner's own photo: `assets/img/wallpaper.jpg`.
-- Darken it slightly (overlay gradient or `filter`) so text stays readable. This photo is
-  what makes the site personal; do not replace it with gradients or stock images.
+### Wallpaper – live Caspian sky over Baku (decided in step 2, replaces the photo idea)
+- The owner chose **not** to use a photo. The background is a live scene drawn by
+  `js/wallpaper.js` (styles: section 6 of `css/components.css`), on every page.
+- Sky colors, sun and moon follow the **real time in Baku** (UTC+4, no DST); sunrise and
+  sunset are approximated for Baku's latitude and the date. Stars and a warm glow on the
+  Flame Towers silhouette appear at night; sun/moon light reflects on the sea.
+- Interaction: subtle mouse parallax (like iOS perspective wallpaper); on Home, dragging the
+  clock (or arrow keys) previews the sky at another hour, release returns to now.
+- A dark scrim keeps text on the sky readable. Keep it calm: no extra effects, no particles.
+- The owner may supply photos later; ask before changing the wallpaper concept.
 
 ### Glass panels
 - `backdrop-filter: blur(...) saturate(...)` **and always** `-webkit-backdrop-filter` with the
@@ -127,7 +140,9 @@ wallpaper, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
   git-ignored (not published). Read `MELUMATLARIM.md` locally for all text.
 
 ## 5. Open questions (ask the owner before using)
-- `assets/img/wallpaper.jpg` and the profile photo are not in the project yet.
+- `assets/img/profile.jpg` is not in the project yet (Home shows "EG" initials until it is).
+- Home intro says "I am an entrepreneur and the founder of Shakh_Design" (present tense), but
+  the About/Design text says the owner later quit that business – confirm wording.
 - Project 3 has no photos yet (`assets/img/projects/p3/` is empty).
 - Project 2: "Full description" is empty; no YouTube link yet (use the local video
   `assets/video/p2/p2-video.mp4`, leave room for a link later).

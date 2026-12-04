@@ -1,1 +1,97 @@
-/* tokens.css – design tokens: colors (light/dark), radii, blur, spacing, fonts. */
+/* ==========================================================================
+   tokens.css – design tokens
+   Colors (light + dark), radii, blur, spacing, type scale, motion.
+   Every other CSS file uses these variables; do not hard-code colors there.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Type ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fs-2xs: 0.6875rem;  /* 11px – tab bar labels */
+  --fs-xs: 0.75rem;     /* 12px */
+  --fs-sm: 0.875rem;    /* 14px */
+  --fs-base: 1rem;      /* 16px */
+  --fs-md: 1.0625rem;   /* 17px – iOS body size */
+  --fs-lg: 1.25rem;     /* 20px */
+  --fs-xl: 1.75rem;     /* 28px */
+  --fs-2xl: 2.25rem;    /* 36px */
+  --fs-clock: clamp(5.5rem, 26vw, 9rem);
+  --lh-tight: 1.15;
+  --lh-body: 1.55;
+
+  /* ---- Spacing (4px grid) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---- Layout ---- */
+  --content-w: 600px;
+  --tabbar-h: 64px;
+
+  /* ---- Radii (iOS-like, generous) ---- */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Glass ----
+     Blur/saturate are written as literal values in components.css, because
+     Safari ignores CSS variables inside -webkit-backdrop-filter.
+     Keep these two in sync with that file. */
+  --blur: 24px;
+  --saturate: 180%;
+
+  /* Light mode glass: opaque enough for WCAG AA on any sky color */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-solid: #eef0f4;              /* fallback without backdrop-filter */
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+  /* ---- Text ---- */
+  --text: #111114;
+  --text-2: #2f2f35;                   /* secondary text on glass */
+  --on-wallpaper: #ffffff;             /* text placed directly on the sky */
+  --accent: #0058c4;                   /* links / active tab on glass */
+  --tab-active-bg: rgba(0, 88, 196, 0.1);
+  --focus: #0058c4;
+
+  /* App-icon tints for notification cards (white icon on top) */
+  --tint-about: #3d6db5;
+  --tint-projects: #c2601f;
+  --tint-play: #2a8a50;
+  --avatar-bg: #5b6b82;
+
+  /* Fallback page background before the live sky is drawn */
+  --wp-fallback: #0c1734;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 0.15s;
+  --dur: 0.25s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: rgba(28, 28, 32, 0.68);
+    --glass-bg-strong: rgba(36, 36, 42, 0.84);
+    --glass-solid: #1c1c20;
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+    --text: #f5f5f7;
+    --text-2: #d1d1d6;
+    --accent: #8cc6ff;
+    --tab-active-bg: rgba(140, 198, 255, 0.14);
+    --focus: #8cc6ff;
+  }
+}

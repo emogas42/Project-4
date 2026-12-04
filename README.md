@@ -20,9 +20,11 @@ css/tokens.css       design tokens (colors, radii, blur, spacing, fonts)
 css/base.css         reset, typography, layout
 css/components.css   glass card, navigation, footer, buttons
 css/pages/           page-specific styles
+js/wallpaper.js      live Baku sky background (time of day, parallax)
 js/main.js           shared scripts (active nav link, helpers)
+js/home.js           Home page clock (Baku time)
 js/game/             gamified resume
-assets/img/          wallpaper, profile photo, project photos (projects/p1..p3)
+assets/img/          profile photo, project photos (projects/p1..p3)
 assets/video/        project videos (p1..p3)
 assets/sounds/       game sounds
 assets/icons/        favicon and icons
