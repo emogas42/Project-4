@@ -1,0 +1,210 @@
+/* ==========================================================================
+   game/main.js – Line Follower: game loop, input, camera, rendering
+   Uses LF.Track (track.js) and LF.Robot (robot.js).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var Track = LF.Track;
+  var stage = document.getElementById('stage');
+  var canvas = document.getElementById('game-canvas');
+  if (!stage || !canvas) return;
+  var ctx = canvas.getContext('2d');
+
+  var el = {
+    progress: document.getElementById('hud-progress'),
+    time: document.getElementById('hud-time'),
+    lost: document.getElementById('line-lost'),
+    start: document.getElementById('overlay-start'),
+    btnStart: document.getElementById('btn-start')
+  };
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- State ---- */
+  var robot = new LF.Robot();
+  var state = 'ready';          // ready | running
+  var idx = 0;                  // nearest line point (progress along the line)
+  var onLine = true;
+  var offTime = 0;              // seconds since the sensor left the line
+  var elapsed = 0;
+  var cam = { x: 0, y: 0 };
+  var view = { w: 0, h: 0, dpr: 1, zoom: 1 };
+
+  function reset() {
+    var p = Track.at(40);
+    robot.reset(p.x, p.y, p.angle);
+    idx = p.i;
+    onLine = true;
+    offTime = 0;
+    elapsed = 0;
+    cam.x = robot.x;
+    cam.y = robot.y;
+    clampCamera();
+    el.lost.hidden = true;
+    updateHud();
+  }
+
+  /* ---- Canvas size: sharp on Retina, follows the stage size ---- */
+  function resize() {
+    var r = stage.getBoundingClientRect();
+    view.dpr = Math.min(window.devicePixelRatio || 1, 3);
+    view.w = r.width;
+    view.h = r.height;
+    canvas.width = Math.round(r.width * view.dpr);
+    canvas.height = Math.round(r.height * view.dpr);
+    // show about 640 world units across the shorter side
+    view.zoom = Math.max(0.5, Math.min(1.5, Math.min(view.w, view.h) / 640));
+    clampCamera();
+    render();
+  }
+
+  new ResizeObserver(resize).observe(stage);
+
+  /* ---- Input: keyboard ---- */
+  var keys = { left: false, right: false };
+
+  function setKey(e, down) {
+    var k = e.key;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = down;
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = down;
+    else return;
+    if (state === 'running') e.preventDefault();   // don't scroll the page
+  }
+
+  window.addEventListener('keydown', function (e) { setKey(e, true); });
+  window.addEventListener('keyup', function (e) { setKey(e, false); });
+  window.addEventListener('blur', function () { keys.left = keys.right = false; });
+
+  /* ---- Input: touch buttons (hold to steer) ---- */
+  var touch = { left: false, right: false };
+
+  document.querySelectorAll('.touch-btn').forEach(function (btn) {
+    var side = btn.getAttribute('data-steer') === '-1' ? 'left' : 'right';
+    function on(e) {
+      e.preventDefault();
+      touch[side] = true;
+      btn.classList.add('is-active');
+      if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId);
+    }
+    function off() {
+      touch[side] = false;
+      btn.classList.remove('is-active');
+    }
+    btn.addEventListener('pointerdown', on);
+    btn.addEventListener('pointerup', off);
+    btn.addEventListener('pointercancel', off);
+    btn.addEventListener('lostpointercapture', off);
+    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  });
+
+  function steerInput() {
+    var s = 0;
+    if (keys.left || touch.left) s -= 1;
+    if (keys.right || touch.right) s += 1;
+    return s;
+  }
+
+  /* ---- Update ---- */
+  function update(dt, realDt) {
+    elapsed += realDt;              // the timer uses real time, even on slow frames
+
+    var sensor = robot.sensor();
+    var near = Track.nearest(sensor.x, sensor.y, idx, 60);
+    onLine = near.d < Track.LINE_W / 2 + 4;
+    if (onLine) {
+      idx = near.i;
+      offTime = 0;
+    } else {
+      offTime += dt;
+    }
+    el.lost.hidden = offTime < 0.3;
+
+    robot.update(dt, steerInput(), onLine, Track.WORLD);
+
+    // camera follows the robot, looking a little ahead
+    var tx = robot.x + Math.cos(robot.angle) * 60;
+    var ty = robot.y + Math.sin(robot.angle) * 60;
+    var k = reduceMotion.matches ? 1 : Math.min(1, dt * 4);
+    cam.x += (tx - cam.x) * k;
+    cam.y += (ty - cam.y) * k;
+    clampCamera();
+
+    updateHud();
+  }
+
+  /* keep the view inside the mat when the mat is bigger than the view */
+  function clampCamera() {
+    var hw = view.w / 2 / view.zoom, hh = view.h / 2 / view.zoom;
+    var W = Track.WORLD.w, H = Track.WORLD.h, m = 40;
+    cam.x = W + 2 * m > 2 * hw ? Math.max(hw - m, Math.min(W + m - hw, cam.x)) : W / 2;
+    cam.y = H + 2 * m > 2 * hh ? Math.max(hh - m, Math.min(H + m - hh, cam.y)) : H / 2;
+  }
+
+  function formatTime(t) {
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function updateHud() {
+    el.time.textContent = formatTime(elapsed);
+  }
+
+  /* ---- Render ---- */
+  function render() {
+    if (!view.w) return;
+    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+    ctx.clearRect(0, 0, view.w, view.h);
+    ctx.save();
+    ctx.translate(view.w / 2, view.h / 2);
+    ctx.scale(view.zoom, view.zoom);
+    ctx.translate(-cam.x, -cam.y);
+
+    Track.draw(ctx);
+
+    // when the line is lost for a moment, show where it is
+    if (offTime > 1.2) {
+      var p = Track.pts[idx];
+      ctx.save();
+      ctx.setLineDash([8, 10]);
+      ctx.strokeStyle = 'rgba(0, 88, 196, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(robot.x, robot.y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    robot.draw(ctx, onLine);
+    ctx.restore();
+  }
+
+  /* ---- Loop ---- */
+  var last = 0, raf = 0;
+
+  function frame(now) {
+    var real = Math.min(0.25, (now - last) / 1000 || 0);  // big gaps = tab was away
+    var dt = Math.min(0.05, real);                         // physics step stays small
+    last = now;
+    if (state === 'running') update(dt, real);
+    render();
+    raf = state === 'running' ? requestAnimationFrame(frame) : 0;
+  }
+
+  function start() {
+    reset();
+    state = 'running';
+    el.start.hidden = true;
+    last = performance.now();
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+
+  el.btnStart.addEventListener('click', start);
+
+  reset();
+  resize();
+
+  // expose a little for the other game files (checkpoints/ui come in step 2)
+  LF.game = { start: start, state: function () { return state; }, robot: robot };
+})();

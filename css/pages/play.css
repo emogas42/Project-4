@@ -1,0 +1,372 @@
+/* ==========================================================================
+   pages/play.css – Line Follower game
+   ========================================================================== */
+
+.page-play {
+  --content-w: 1100px;
+}
+
+.play-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.play-top .page-title {
+  margin-bottom: var(--space-2);
+}
+
+.play-intro {
+  max-width: 60ch;
+  color: var(--on-bg-2);
+}
+
+.play-layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .play-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+/* ---- Stage (canvas + overlays) ---- */
+.stage {
+  position: relative;
+  height: clamp(420px, 64dvh, 680px);
+  overflow: hidden;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ---- HUD ---- */
+.hud {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.hud > *,
+.hud__actions > * {
+  pointer-events: auto;
+}
+
+.hud__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+.hud__btn {
+  cursor: pointer;
+}
+
+.hud__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.hud__icon {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+}
+
+.hud__icon .icon-sound-on,
+.hud__icon[aria-pressed="true"] .icon-sound-off {
+  display: none;
+}
+
+.hud__icon[aria-pressed="true"] .icon-sound-on {
+  display: block;
+}
+
+/* ---- Checkpoint banner (iOS notification) ---- */
+.banner-area {
+  position: absolute;
+  z-index: 3;
+  top: 60px;
+  left: 50%;
+  width: min(100% - 2 * var(--space-3), 420px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  transform: translateY(-130%);
+  transition: transform 0.45s var(--ease), opacity 0.3s;
+}
+
+.banner.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.banner__meta {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.banner__title {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.banner__text {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+/* ---- Line lost ---- */
+.line-lost {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: var(--space-5);
+  transform: translateX(-50%);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  color: #a3261b;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--glass-shadow);
+}
+
+/* ---- Touch steering ---- */
+.touch-controls {
+  position: absolute;
+  z-index: 2;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: none;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-controls {
+    display: flex;
+  }
+
+  .line-lost {
+    bottom: 112px;
+  }
+}
+
+.touch-btn {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  color: var(--text);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform var(--dur-fast), background-color var(--dur-fast);
+}
+
+.touch-btn.is-active {
+  background: var(--glass-bg-strong);
+  transform: scale(0.93);
+}
+
+.touch-btn__icon {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---- Overlays (start / paused / summary) ---- */
+.overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: rgba(227, 232, 237, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay__card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  width: min(100%, 440px);
+  padding: var(--space-5);
+}
+
+.overlay__card--wide {
+  width: min(100%, 560px);
+}
+
+.overlay__title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.overlay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.howto {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.1em;
+  color: var(--text-2);
+}
+
+.howto__keys {
+  color: var(--text);
+  font-weight: 600;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 1px 6px;
+  border: 1px solid var(--separator);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.summary-time {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+/* ---- Resume list (summary) and Collected list ---- */
+.resume-list,
+.collected {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.resume-item__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tint-play);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.resume-item__title {
+  font-weight: 600;
+}
+
+.resume-item__text {
+  color: var(--text-2);
+}
+
+.collected-card {
+  align-self: start;
+  padding: var(--space-5);
+}
+
+.collected-card__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.collected .resume-item {
+  animation: pop-in 0.35s var(--ease);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.collected__empty {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.collected__empty[hidden] {
+  display: none;
+}
