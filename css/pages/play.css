@@ -121,6 +121,7 @@
 }
 
 .banner {
+  background: var(--glass-bg-strong);   /* more opaque: it often sits over the black line */
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);

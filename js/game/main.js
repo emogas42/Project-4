@@ -1,11 +1,13 @@
 /* ==========================================================================
    game/main.js – Line Follower: game loop, input, camera, rendering
-   Uses LF.Track (track.js) and LF.Robot (robot.js).
+   Uses LF.Track, LF.Robot, LF.Checkpoints and LF.UI.
    ========================================================================== */
 (function () {
   'use strict';
 
   var Track = LF.Track;
+  var CP = LF.Checkpoints;
+  var UI = LF.UI;
   var stage = document.getElementById('stage');
   var canvas = document.getElementById('game-canvas');
   if (!stage || !canvas) return;
@@ -16,14 +18,16 @@
     time: document.getElementById('hud-time'),
     lost: document.getElementById('line-lost'),
     start: document.getElementById('overlay-start'),
-    btnStart: document.getElementById('btn-start')
+    btnStart: document.getElementById('btn-start'),
+    btnSkip: document.getElementById('btn-skip'),
+    btnAgain: document.getElementById('btn-again')
   };
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---- State ---- */
   var robot = new LF.Robot();
-  var state = 'ready';          // ready | running
+  var state = 'ready';          // ready | running | done
   var idx = 0;                  // nearest line point (progress along the line)
   var onLine = true;
   var offTime = 0;              // seconds since the sensor left the line
@@ -42,6 +46,8 @@
     cam.y = robot.y;
     clampCamera();
     el.lost.hidden = true;
+    CP.reset();
+    UI.reset(CP.total);
     updateHud();
   }
 
@@ -122,6 +128,19 @@
 
     robot.update(dt, steerInput(), onLine, Track.WORLD);
 
+    // checkpoints: collected when the robot's progress along the line passes them
+    var s = Track.pts[idx].s;
+    CP.collectUpTo(s).forEach(function (i) {
+      var item = CP.items[i];
+      UI.banner(item, i + 1, CP.total);
+      UI.addCollected(item);
+      UI.setProgress(CP.count(), CP.total);
+      if (LF.sound) LF.sound.play('checkpoint');
+    });
+
+    // finish line
+    if (s >= Track.length - 30) finish();
+
     // camera follows the robot, looking a little ahead
     var tx = robot.x + Math.cos(robot.angle) * 60;
     var ty = robot.y + Math.sin(robot.angle) * 60;
@@ -176,6 +195,7 @@
       ctx.restore();
     }
 
+    CP.draw(ctx, elapsed, reduceMotion.matches);
     robot.draw(ctx, onLine);
     ctx.restore();
   }
@@ -200,7 +220,31 @@
     if (!raf) raf = requestAnimationFrame(frame);
   }
 
+  function finish() {
+    state = 'done';
+    el.lost.hidden = true;
+    keys.left = keys.right = false;
+    if (LF.sound) LF.sound.play('finish');
+    // let the last banner be read for a moment, then show the full resume
+    setTimeout(function () {
+      UI.clearBanners();
+      UI.showSummary(formatTime(elapsed));
+    }, 1200);
+  }
+
+  /* Skip: stop the game and show the whole resume right away */
+  function skip() {
+    state = 'done';
+    el.start.hidden = true;
+    el.lost.hidden = true;
+    UI.clearBanners();
+    UI.showSummary(null);
+    stage.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+  }
+
   el.btnStart.addEventListener('click', start);
+  el.btnAgain.addEventListener('click', start);
+  el.btnSkip.addEventListener('click', skip);
 
   reset();
   resize();
