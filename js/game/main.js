@@ -20,14 +20,17 @@
     start: document.getElementById('overlay-start'),
     btnStart: document.getElementById('btn-start'),
     btnSkip: document.getElementById('btn-skip'),
-    btnAgain: document.getElementById('btn-again')
+    btnAgain: document.getElementById('btn-again'),
+    pause: document.getElementById('overlay-pause'),
+    btnContinue: document.getElementById('btn-continue'),
+    btnTilt: document.getElementById('btn-tilt')
   };
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---- State ---- */
   var robot = new LF.Robot();
-  var state = 'ready';          // ready | running | done
+  var state = 'ready';          // ready | running | paused | done
   var idx = 0;                  // nearest line point (progress along the line)
   var onLine = true;
   var offTime = 0;              // seconds since the sensor left the line
@@ -59,8 +62,8 @@
     view.h = r.height;
     canvas.width = Math.round(r.width * view.dpr);
     canvas.height = Math.round(r.height * view.dpr);
-    // show about 640 world units across the shorter side
-    view.zoom = Math.max(0.5, Math.min(1.5, Math.min(view.w, view.h) / 640));
+    // scale by the stage's overall size, so tall phone screens aren't zoomed out too far
+    view.zoom = Math.max(0.6, Math.min(1.5, Math.sqrt(view.w * view.h) / 620));
     clampCamera();
     render();
   }
@@ -104,10 +107,58 @@
     btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
 
+  /* ---- Input: tilt (optional; iOS asks for permission after a tap) ---- */
+  var tilt = { on: false, value: 0 };
+  var canTilt = 'DeviceOrientationEvent' in window && window.matchMedia('(pointer: coarse)').matches;
+
+  function onOrientation(e) {
+    var angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    // left/right tilt in the way the phone is currently held
+    var t = angle === 90 ? e.beta : angle === -90 || angle === 270 ? -e.beta :
+            angle === 180 ? -e.gamma : e.gamma;
+    if (t == null) return;
+    var dead = 3;
+    t = Math.abs(t) < dead ? 0 : t - Math.sign(t) * dead;
+    tilt.value = Math.max(-1, Math.min(1, t / 20));
+  }
+
+  function enableTilt() {
+    function go() {
+      window.addEventListener('deviceorientation', onOrientation);
+      tilt.on = true;
+      el.btnTilt.textContent = 'Tilt on';
+      el.btnTilt.setAttribute('aria-pressed', 'true');
+    }
+    if (tilt.on) {
+      window.removeEventListener('deviceorientation', onOrientation);
+      tilt.on = false;
+      tilt.value = 0;
+      el.btnTilt.textContent = 'Enable tilt';
+      el.btnTilt.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    var D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === 'function') {
+      D.requestPermission().then(function (r) {
+        if (r === 'granted') go();
+        else el.btnTilt.textContent = 'Tilt not allowed';
+      }).catch(function () { el.btnTilt.textContent = 'Tilt not available'; });
+    } else {
+      go();
+    }
+  }
+
+  if (canTilt) {
+    el.btnTilt.hidden = false;
+    el.btnTilt.setAttribute('aria-pressed', 'false');
+    el.btnTilt.addEventListener('click', enableTilt);
+  }
+
   function steerInput() {
     var s = 0;
     if (keys.left || touch.left) s -= 1;
     if (keys.right || touch.right) s += 1;
+    if (!s && tilt.on) s = tilt.value;   // buttons and keys win over tilt
     return s;
   }
 
@@ -122,6 +173,7 @@
       idx = near.i;
       offTime = 0;
     } else {
+      if (offTime < 0.3 && offTime + dt >= 0.3 && LF.sound) LF.sound.play('lost');
       offTime += dt;
     }
     el.lost.hidden = offTime < 0.3;
@@ -216,6 +268,7 @@
     reset();
     state = 'running';
     el.start.hidden = true;
+    el.pause.hidden = true;
     last = performance.now();
     if (!raf) raf = requestAnimationFrame(frame);
   }
@@ -236,11 +289,33 @@
   function skip() {
     state = 'done';
     el.start.hidden = true;
+    el.pause.hidden = true;
     el.lost.hidden = true;
     UI.clearBanners();
     UI.showSummary(null);
     stage.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
   }
+
+  /* ---- Pause when the tab is hidden; continue with a tap ---- */
+  function pause() {
+    if (state !== 'running') return;
+    state = 'paused';
+    keys.left = keys.right = touch.left = touch.right = false;
+    el.pause.hidden = false;
+  }
+
+  function resume() {
+    if (state !== 'paused') return;
+    state = 'running';
+    el.pause.hidden = true;
+    last = performance.now();
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) pause();
+  });
+  el.btnContinue.addEventListener('click', resume);
 
   el.btnStart.addEventListener('click', start);
   el.btnAgain.addEventListener('click', start);

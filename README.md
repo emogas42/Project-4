@@ -9,7 +9,7 @@ Hosted on GitHub Pages.
 | `index.html` | Home: profile photo and short intro |
 | `about.html` | Education, work, volunteering, design, skills |
 | `projects.html` | Project 1 (Logic Gates), Project 2 (Hour of Code), Project 3 (Robotics) |
-| `play.html` | Interactive gamified resume |
+| `play.html` | "Line Follower": drive a robot along a line and collect resume checkpoints (based on Project 3) |
 
 ## Tech
 Plain HTML, CSS and vanilla JavaScript. No frameworks, no build step.
@@ -24,10 +24,10 @@ css/pages/           page-specific styles
 js/main.js           shared scripts (active nav link, helpers)
 js/background.js     Vanta.js birds background (Home page only)
 js/projects.js       project bottom sheets, gallery, video handling
-js/game/             gamified resume
+js/game/             "Line Follower" game (track, robot, checkpoints, ui, main)
 assets/img/          profile photo, project photos (projects/p1..p3)
 assets/video/        project videos (p1..p3)
-assets/sounds/       game sounds
+assets/sounds/       game sounds (Kenney, CC0)
 assets/icons/        favicon and icons
 ```
 

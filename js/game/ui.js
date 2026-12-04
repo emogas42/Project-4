@@ -103,3 +103,48 @@ LF.UI = (function () {
     reset: reset
   };
 })();
+
+/* ==========================================================================
+   Sound effects – muted by default, toggled with the speaker button.
+   Files (Kenney CC0 interface sounds, renamed):
+     assets/sounds/checkpoint.ogg   assets/sounds/finish.ogg   assets/sounds/lost.ogg
+   An .mp3 with the same name is used where .ogg can't play (older iPhones).
+   Missing files are simply silent. Nothing is downloaded while muted.
+   ========================================================================== */
+LF.sound = (function () {
+  'use strict';
+
+  var btn = document.getElementById('btn-sound');
+  var on = false;
+  var cache = {};
+  var probe = document.createElement('audio');
+  var ext = probe.canPlayType && probe.canPlayType('audio/ogg; codecs="vorbis"') ? 'ogg' : 'mp3';
+
+  function play(name) {
+    if (!on) return;
+    if (!cache[name]) {
+      cache[name] = new Audio('assets/sounds/' + name + '.' + ext);
+      cache[name].preload = 'auto';
+    }
+    var a = cache[name].cloneNode();
+    a.volume = 0.5;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { /* missing file or blocked: stay silent */ });
+  }
+
+  function set(value) {
+    on = value;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+  }
+
+  if (btn) {
+    set(false);
+    btn.addEventListener('click', function () {
+      set(!on);
+      if (on) play('checkpoint');   // a short sample so you know it works
+    });
+  }
+
+  return { play: play };
+})();

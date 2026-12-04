@@ -54,12 +54,18 @@ js/
   main.js           nav active state, avatar fallback, small shared helpers
   background.js     Vanta BIRDS layer (Home only)
   projects.js       bottom sheets (open/close/drag), gallery buttons, stops videos on close
-  game/             gamified resume (play.html) files
+  game/             "Line Follower" game on play.html (classic scripts, shared LF namespace,
+                    so it also works from file://; load order matters):
+    track.js        mat, black line (Catmull-Rom), line detection near current progress
+    robot.js        EV3-style robot drawn in code; auto-forward, steering, slows off line
+    checkpoints.js  reads the resume items from #resume-list in play.html (not hard-coded)
+    ui.js           banners, Collected list, summary; LF.sound (muted by default)
+    main.js         game loop, keyboard/touch/tilt input, camera, pause, finish/skip
 assets/
   img/other/        linkedinphoto.jpg (profile photo, used on Home)
   img/projects/p1   p2   p3     project photos + video posters (poster-*.jpg, frames taken from the videos)
   video/p1  p2  p3              project videos (keep each file well under 100 MB)
-  sounds/           game sounds
+  sounds/           game sounds: checkpoint.ogg, finish.ogg, lost.ogg (+ .mp3 for older iPhones)
   icons/            favicon, app icons (UI icons are inline SVG, not files)
 ```
 
@@ -162,7 +168,13 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
   local videos are H.264/AAC (plays on iPhone). YouTube embeds don't play from file://,
   only when served over http(s) (GitHub Pages).
 
+- Play page (step 7): the six checkpoint texts live in play.html's summary list
+  (#resume-list), copied from "Game checkpoints" in MELUMATLARIM.md. Edit them there only.
+
 ## 6. Open questions (ask the owner before using)
+- Sound files are not downloaded yet (game is silent until they are added).
+- Checkpoint 5 says "Running my own handmade accessories brand ... since 2025"; About says
+  the owner quit. Owner chose to keep Home as written; ask if the game text should match.
 - Project 3 has no photos: its cover and gallery use frames from its own videos.
 - Project 2: "Full description" is empty (the sheet shows the short text); no YouTube link
   yet – a comment in projects.html marks where the embed goes.
