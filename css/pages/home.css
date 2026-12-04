@@ -2,6 +2,11 @@
    pages/home.css – Home page
    ========================================================================== */
 
+/* Home is wider than other pages: photo and text side by side */
+.page-home {
+  --content-w: 920px;
+}
+
 .home {
   padding-top: var(--space-4);
 }
@@ -13,8 +18,25 @@
 }
 
 .profile .avatar {
-  width: 128px;
+  width: 168px;
   margin: 0 auto var(--space-4);
+}
+
+/* Tablet / desktop: photo on the left, text on the right */
+@media (min-width: 720px) {
+  .profile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    text-align: left;
+  }
+
+  .profile .avatar {
+    width: clamp(200px, 26vw, 260px);
+    margin: 0;
+  }
 }
 
 .profile .avatar img {
@@ -38,7 +60,7 @@
   gap: var(--space-3);
   margin-top: var(--space-5);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--separator);
   font-size: var(--fs-md);
   text-align: left;
 }

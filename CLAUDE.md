@@ -140,16 +140,21 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 - `MELUMATLARIM.md` and `CLAUDE_CODE_PROMPTLAR.md` are local working notes and are
   git-ignored (not published). Read `MELUMATLARIM.md` locally for all text.
 
-## 5. Open questions (ask the owner before using)
-- Home intro says "I am an entrepreneur and the founder of Shakh_Design" (present tense), but
-  the About/Design text says the owner later quit that business – confirm wording.
+## 5. Owner's decisions (step 4)
+- Skills (confirmed): HTML & CSS, JavaScript, React, Python. Nothing else.
+- Now learning: "Cybersecurity and networking, starting from zero." (from game checkpoints).
+- "Year: 2030" = expected graduation year.
+- Home intro stays as written ("I am an entrepreneur and the founder of Shakh_Design"),
+  even though the About/Design text says the owner later quit.
+- Home layout: photo on the left, text on the right (≥720px); stacked on phones.
+- About layout: iOS Settings–style grouped lists (`.group` / `.list` / `.cell` in
+  components.css); rows expand with native `<details>` (no JS).
+
+## 6. Open questions (ask the owner before using)
 - Project 3 has no photos yet (`assets/img/projects/p3/` is empty).
 - Project 2: "Full description" is empty; no YouTube link yet (use the local video
   `assets/video/p2/p2-video.mp4`, leave room for a link later).
 - Project 1: team size, "my part", "I learned" still contain `[ ]` / `e.g.` markers –
   confirm the final wording.
 - Project 3: "my part" still starts with "e.g."; "solved it by help of claude" – confirm wording.
-- About: "Year: 2030" – is that the graduation year? "Now learning" and "Skills" are still
-  placeholders. "Courses I liked" answer – confirm it belongs there.
-- Links: "Other" (asrgroup.az, mekan-inshaat.az) – should these be linked?
 - Project 1 has a YouTube link and two local videos – which to show?
