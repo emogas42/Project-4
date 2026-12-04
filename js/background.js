@@ -2,7 +2,7 @@
    background.js – Vanta.js BIRDS layer (Home page only)
    Needs three.js r134 + vanta.birds.min.js loaded before this file.
    - a few small, slow birds on a transparent canvas
-   - colors come from CSS tokens (--bird-1, --bird-2), light + dark mode
+   - colors come from CSS tokens (--bird-1, --bird-2)
    - off with prefers-reduced-motion, paused while the tab is hidden
    - switches itself off if the device can't keep it smooth
    ========================================================================== */
@@ -13,7 +13,6 @@
   if (!el || !window.VANTA || !window.VANTA.BIRDS) return;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var darkMode = window.matchMedia('(prefers-color-scheme: dark)');
   var effect = null;
   var tooSlow = false;
 
@@ -83,11 +82,5 @@
 
   reduceMotion.addEventListener('change', function () {
     if (reduceMotion.matches) stop(); else start();
-  });
-
-  /* Colors depend on light/dark mode: rebuild when it changes */
-  darkMode.addEventListener('change', function () {
-    stop();
-    start();
   });
 })();

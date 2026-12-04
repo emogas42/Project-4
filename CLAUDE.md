@@ -79,8 +79,10 @@ Inspired by the iPhone / iOS glass interface: translucent frosted panels over a 
 background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 
 ### Background (decided in step 2–3; replaces the photo and live-sky ideas)
-- Pages have a **plain, calm background**: `--page-bg` → `--page-bg-2` (light/dark in `tokens.css`).
-  Colors were picked to match the teal/navy of the owner's profile photo.
+- Pages have a **light grey-blue background** modelled on the owner's IYDP slide (step 6):
+  `--page-bg` → `--page-bg-2`, plus `body::before` (base.css) with very soft blurred pastel
+  patches (`--haze-*`: blue top-right; blue, pink, mint bottom-left) and a faint line drawing
+  (hexagon/cube + circle) in the bottom-left corner. Static, no animation.
 - **Home only:** a subtle Vanta.js BIRDS layer (`#bg-birds`, `js/background.js`):
   64 small slow birds, transparent canvas (`backgroundAlpha: 0`), colors from `--bird-1/--bird-2`,
   `touchControls: false`, fixed behind content, `pointer-events: none`, `aria-hidden`.
@@ -115,7 +117,8 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 - Active page is marked visually and with `aria-current="page"` (set in `js/main.js`).
 
 ### Color scheme, accessibility, motion
-- Light and dark mode via `prefers-color-scheme`; both defined in `tokens.css`.
+- **Light mode only** (owner's choice in step 6: "more light and white"). No dark theme;
+  `color-scheme: light`. Do not reintroduce dark mode unless asked.
 - Text contrast must pass **WCAG AA** on top of glass (4.5:1 body text, 3:1 large text).
   **Readability beats transparency**: if contrast fails, make the panel more opaque.
 - Respect `prefers-reduced-motion`: disable or shorten non-essential animations.
@@ -124,7 +127,8 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 
 ### AVOID – "AI template" patterns
 - Purple/blue gradient blobs, glowing neon, particle backgrounds.
-  **One exception:** the subtle Vanta BIRDS layer on the Home page (few, small, soft birds).
+  **Exceptions:** the subtle Vanta BIRDS layer on the Home page, and the very soft pastel
+  haze in the page background (owner's slide reference) – keep it faint, never saturated.
 - Typing-effect headlines.
 - Emoji used as icons (use inline SVG line icons).
 - "Hi, I'm X – a passionate developer" style text.

@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;   /* light only (owner's choice, step 6) */
 
   /* ---- Type ---- */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -48,19 +48,19 @@
   --saturate: 180%;
 
   /* Light mode glass: opaque enough for WCAG AA */
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-strong: rgba(255, 255, 255, 0.86);
-  --glass-solid: #eef0f4;              /* fallback without backdrop-filter */
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-highlight: rgba(255, 255, 255, 0.85);
-  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-solid: #f4f6f8;              /* fallback without backdrop-filter */
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 8px 28px rgba(60, 80, 105, 0.12);
   --separator: rgba(60, 60, 67, 0.18);  /* hairlines between rows */
   --sheet-bg: rgba(246, 247, 250, 0.94); /* bottom sheet: nearly opaque for long text */
   --fill: rgba(120, 120, 128, 0.16);     /* small round buttons (iOS fill) */
 
   /* ---- Text ---- */
-  --text: #111114;
-  --text-2: #2f2f35;                   /* secondary text on glass */
+  --text: #1f2328;
+  --text-2: #464c55;                   /* secondary text on glass */
   --accent: #0058c4;                   /* links / active tab on glass */
   --tab-active-bg: rgba(0, 88, 196, 0.1);
   --focus: #0058c4;
@@ -79,42 +79,20 @@
   --avatar-bg: #5b6b82;
 
   /* ---- Page background (calm, plain) + Home birds ---- */
-  --page-bg: #e6edf0;
-  --page-bg-2: #d6e1e6;               /* slightly darker bottom */
-  --on-bg: #111114;                   /* text placed directly on the page background */
-  --on-bg-2: #3c4650;                 /* secondary text on the page background */
-  --bird-1: #4f7d8a;                  /* hex only: read by js/background.js */
-  --bird-2: #2c4b5a;
+  --page-bg: #e3e8ed;                 /* light grey-blue, like the IYDP slide */
+  --page-bg-2: #d9e0e6;               /* slightly darker bottom */
+  /* soft blurred color patches behind everything (see base.css) */
+  --haze-blue: rgba(150, 182, 220, 0.55);
+  --haze-blue-2: rgba(165, 190, 230, 0.45);
+  --haze-pink: rgba(222, 185, 218, 0.38);
+  --haze-mint: rgba(170, 222, 205, 0.38);
+  --on-bg: #1f2328;                   /* text placed directly on the page background */
+  --on-bg-2: #4a5360;                 /* secondary text on the page background */
+  --bird-1: #7e95ae;                  /* hex only: read by js/background.js */
+  --bird-2: #5c7590;
 
   /* ---- Motion ---- */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-fast: 0.15s;
   --dur: 0.25s;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --glass-bg: rgba(28, 28, 32, 0.68);
-    --glass-bg-strong: rgba(36, 36, 42, 0.84);
-    --glass-solid: #1c1c20;
-    --glass-border: rgba(255, 255, 255, 0.14);
-    --glass-highlight: rgba(255, 255, 255, 0.14);
-    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    --separator: rgba(255, 255, 255, 0.12);
-    --sheet-bg: rgba(30, 30, 34, 0.94);
-    --fill: rgba(120, 120, 128, 0.32);
-
-    --text: #f5f5f7;
-    --text-2: #d1d1d6;
-    --accent: #8cc6ff;
-    --tab-active-bg: rgba(140, 198, 255, 0.14);
-    --focus: #8cc6ff;
-
-    --page-bg: #12212b;
-    --page-bg-2: #0a141b;
-    --on-bg: #f5f5f7;
-    --on-bg-2: #b9c5cc;
-    --bird-1: #5f9ea8;
-    --bird-2: #a9cdd4;
-  }
 }
