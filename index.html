@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Elmaddin Gasimov</title>
   <meta name="description" content="Portfolio of Elmaddin Gasimov, IT student at ADA University.">
-  <meta name="theme-color" content="#0c1734">
+  <meta name="theme-color" content="#e6edf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12212b" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -13,6 +14,9 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Birds background (Home only, js/background.js) -->
+  <div class="bg-birds" id="bg-birds" aria-hidden="true"></div>
 
   <!-- Navigation: bottom tab bar on mobile, top pill on desktop -->
   <nav class="tabbar glass" aria-label="Main">
@@ -44,23 +48,12 @@
     </ul>
   </nav>
 
-  <main id="main" class="page">
-    <!-- Lock-screen clock -->
-    <section class="lock" aria-label="Time in Baku">
-      <p class="lock__date" id="lock-date">Baku</p>
-      <div class="lock__clock" id="lock-clock" role="slider" tabindex="0"
-           aria-label="Clock, Baku time. Drag or use arrow keys to preview the sky at another hour"
-           aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
-        <time id="lock-time">--:--</time>
-      </div>
-      <p class="lock__hint" id="lock-hint">Drag the clock to see the sky at another hour</p>
-    </section>
-
+  <main id="main" class="page home">
     <!-- Profile -->
     <section class="profile glass" aria-labelledby="name">
       <div class="avatar">
         <span class="avatar__initials" aria-hidden="true">EG</span>
-        <img src="assets/img/profile.jpg" alt="Photo of Elmaddin Gasimov" width="112" height="112">
+        <img src="assets/img/other/linkedinphoto.jpg" alt="Photo of Elmaddin Gasimov" width="128" height="128">
       </div>
       <h1 class="profile__name" id="name">Elmaddin Gasimov</h1>
       <p class="profile__tagline">I'm a 2nd-year IT student at ADA University. I'm interested in web development and cybersecurity.</p>
@@ -136,8 +129,10 @@
     <p class="site-footer__copy">© 2026 Elmaddin Gasimov</p>
   </footer>
 
-  <script src="js/wallpaper.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/home.js" defer></script>
+  <!-- Vanta.js BIRDS (needs three.js r134) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.birds.min.js" defer></script>
+  <script src="js/background.js" defer></script>
 </body>
 </html>

@@ -13,6 +13,7 @@ Hosted on GitHub Pages.
 
 ## Tech
 Plain HTML, CSS and vanilla JavaScript. No frameworks, no build step.
+The Home page background uses [Vanta.js](https://www.vantajs.com/) BIRDS with three.js r134, loaded from a CDN.
 
 ## Structure
 ```
@@ -20,9 +21,8 @@ css/tokens.css       design tokens (colors, radii, blur, spacing, fonts)
 css/base.css         reset, typography, layout
 css/components.css   glass card, navigation, footer, buttons
 css/pages/           page-specific styles
-js/wallpaper.js      live Baku sky background (time of day, parallax)
 js/main.js           shared scripts (active nav link, helpers)
-js/home.js           Home page clock (Baku time)
+js/background.js     Vanta.js birds background (Home page only)
 js/game/             gamified resume
 assets/img/          profile photo, project photos (projects/p1..p3)
 assets/video/        project videos (p1..p3)

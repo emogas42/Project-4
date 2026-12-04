@@ -11,7 +11,9 @@ Read this file before every task. These rules outrank convenience.
 
 ### Tech
 - Static site only: plain **HTML, CSS, vanilla JavaScript**.
-- No frameworks, no libraries from CDNs, no build step, no npm, no `package.json`.
+- No frameworks, no build step, no npm, no `package.json`.
+- No libraries from CDNs, **with one exception (owner's decision):** the Home page loads
+  three.js r134 (cdnjs) and Vanta.js 0.5.24 BIRDS (jsDelivr). Keep versions pinned.
 - Every page must work when opened from GitHub Pages (relative paths only, e.g. `css/base.css`,
   never `/css/base.css`, because the site may live under a sub-path).
 
@@ -45,16 +47,15 @@ index.html  about.html  projects.html  play.html
 README.md   CLAUDE.md   .gitignore
 css/
   tokens.css        design tokens: colors, radii, blur, spacing, fonts, shadows
-  base.css          reset, typography, page layout, wallpaper
+  base.css          reset, typography, page layout, page background
   components.css    glass card, tab bar / nav, footer, buttons, sheet
   pages/            one small file per page, only if needed (home.css, about.css, ...)
 js/
-  wallpaper.js      live sky background (every page, load first)
   main.js           nav active state, avatar fallback, small shared helpers
-  home.js           Home lock-screen clock + sky preview
+  background.js     Vanta BIRDS layer (Home only)
   game/             gamified resume (play.html) files
 assets/
-  img/              profile.jpg
+  img/other/        linkedinphoto.jpg (profile photo, used on Home)
   img/projects/p1   p2   p3     project photos
   video/p1  p2  p3              project videos (keep each file well under 100 MB)
   sounds/           game sounds
@@ -64,7 +65,7 @@ assets/
 CSS load order on every page: `tokens.css` → `base.css` → `components.css` → `pages/<page>.css`.
 Use CSS custom properties from `tokens.css`; do not hard-code colors or radii in other files.
 Exception: `backdrop-filter` values are literal (Safari ignores `var()` in `-webkit-backdrop-filter`).
-Scripts (all `defer`): `wallpaper.js` → `main.js` → page script.
+Scripts (all `defer`): `main.js` → page scripts (Home: three.js → vanta.birds → `background.js`).
 
 Every page repeats the same markup blocks (copy them from `index.html`): skip link,
 `<nav class="tabbar glass">`, `<main id="main" class="page">`, `<footer class="site-footer glass">`.
@@ -74,18 +75,17 @@ Every page repeats the same markup blocks (copy them from `index.html`): skip li
 ## 3. Design direction – iOS "glass"
 
 Inspired by the iPhone / iOS glass interface: translucent frosted panels over a photo
-wallpaper, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
+background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 
-### Wallpaper – live Caspian sky over Baku (decided in step 2, replaces the photo idea)
-- The owner chose **not** to use a photo. The background is a live scene drawn by
-  `js/wallpaper.js` (styles: section 6 of `css/components.css`), on every page.
-- Sky colors, sun and moon follow the **real time in Baku** (UTC+4, no DST); sunrise and
-  sunset are approximated for Baku's latitude and the date. Stars and a warm glow on the
-  Flame Towers silhouette appear at night; sun/moon light reflects on the sea.
-- Interaction: subtle mouse parallax (like iOS perspective wallpaper); on Home, dragging the
-  clock (or arrow keys) previews the sky at another hour, release returns to now.
-- A dark scrim keeps text on the sky readable. Keep it calm: no extra effects, no particles.
-- The owner may supply photos later; ask before changing the wallpaper concept.
+### Background (decided in step 2–3; replaces the photo and live-sky ideas)
+- Pages have a **plain, calm background**: `--page-bg` → `--page-bg-2` (light/dark in `tokens.css`).
+  Colors were picked to match the teal/navy of the owner's profile photo.
+- **Home only:** a subtle Vanta.js BIRDS layer (`#bg-birds`, `js/background.js`):
+  64 small slow birds, transparent canvas (`backgroundAlpha: 0`), colors from `--bird-1/--bird-2`,
+  `touchControls: false`, fixed behind content, `pointer-events: none`, `aria-hidden`.
+  Off with `prefers-reduced-motion`; destroyed while the tab is hidden; switches itself off
+  if the first 3 seconds run below ~40 fps (slow phones).
+- **No clock** on the page and no other interactive/animated backgrounds (owner removed them).
 
 ### Glass panels
 - `backdrop-filter: blur(...) saturate(...)` **and always** `-webkit-backdrop-filter` with the
@@ -123,6 +123,7 @@ wallpaper, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 
 ### AVOID – "AI template" patterns
 - Purple/blue gradient blobs, glowing neon, particle backgrounds.
+  **One exception:** the subtle Vanta BIRDS layer on the Home page (few, small, soft birds).
 - Typing-effect headlines.
 - Emoji used as icons (use inline SVG line icons).
 - "Hi, I'm X – a passionate developer" style text.
@@ -140,7 +141,6 @@ wallpaper, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
   git-ignored (not published). Read `MELUMATLARIM.md` locally for all text.
 
 ## 5. Open questions (ask the owner before using)
-- `assets/img/profile.jpg` is not in the project yet (Home shows "EG" initials until it is).
 - Home intro says "I am an entrepreneur and the founder of Shakh_Design" (present tense), but
   the About/Design text says the owner later quit that business – confirm wording.
 - Project 3 has no photos yet (`assets/img/projects/p3/` is empty).

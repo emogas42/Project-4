@@ -11,7 +11,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--wp-fallback);
+  min-height: 100%;
+  background: linear-gradient(to bottom, var(--page-bg), var(--page-bg-2)) fixed;
+  background-color: var(--page-bg);
 }
 
 body {
@@ -21,7 +23,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
   line-height: var(--lh-body);
-  color: var(--on-wallpaper);
+  color: var(--on-bg);
   -webkit-font-smoothing: antialiased;
   /* room for the floating tab bar (bottom on mobile) */
   padding-top: calc(var(--space-5) + env(safe-area-inset-top));
@@ -57,7 +59,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--on-wallpaper);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
