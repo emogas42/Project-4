@@ -59,66 +59,91 @@
   }
 }
 
-/* ---- Logo strip: two identical lists move left; at -50% it loops seamlessly ---- */
-.logo-strip {
-  margin-bottom: var(--space-6);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+/* ---- Logos spread over the whole page, each drifting a little ----
+   The field covers the full width of the window and the full height of <main>,
+   behind the content. Positions and drift values per logo are below. */
+.page-about {
+  overflow-x: clip;                  /* the 100vw field must not cause sideways scroll */
 }
 
-.logo-strip__track {
-  display: flex;
-  width: max-content;
-  animation: logo-scroll 32s linear infinite;
+.about {
+  position: relative;
 }
 
-.logo-strip:hover .logo-strip__track {
-  animation-play-state: paused;
+.logo-field {
+  position: absolute;
+  z-index: -1;                       /* behind the content, above the page background */
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  pointer-events: none;
 }
 
-.logo-strip__list {
-  display: flex;
-  gap: var(--space-4);
-  padding: var(--space-2) var(--space-4) var(--space-2) 0;
-  list-style: none;
-}
-
-.logo-tile {
-  flex: none;
+.logo-float {
+  position: absolute;
+  width: max-content;                /* never squeezed near the window edge */
   display: grid;
   place-items: center;
-  height: 88px;
-  padding: var(--space-3) var(--space-5);
+  height: 64px;
+  padding: 10px 14px;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   background: #fff;
-  box-shadow: 0 4px 16px rgba(60, 80, 105, 0.08);
+  box-shadow: 0 6px 20px rgba(60, 80, 105, 0.1);
+  --tx: -50%;                        /* centered on its position (edge-anchored on phones) */
+  transform: translateX(var(--tx));
+  animation: logo-drift var(--dur, 12s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 
-.logo-tile img {
+.logo-float img {
   width: auto;
-  height: 56px;
+  max-width: none;
+  height: 42px;
   mix-blend-mode: multiply;          /* hides the light grey box some logos have */
 }
 
-@keyframes logo-scroll {
+.logo-float:nth-child(1) { left: 3%; top: 3%; --dur: 11s; --delay: -0s; --dx: 8px; --dy: -12px; --r: -5deg; }
+.logo-float:nth-child(2) { left: 90%; top: 8%; --dur: 12s; --delay: -3s; --dx: -10px; --dy: 10px; --r: 4deg; }
+.logo-float:nth-child(3) { left: 6%; top: 17%; --dur: 13s; --delay: -6s; --dx: 12px; --dy: -8px; --r: -3deg; }
+.logo-float:nth-child(4) { left: 88%; top: 25%; --dur: 14s; --delay: -0s; --dx: -8px; --dy: 14px; --r: 6deg; }
+.logo-float:nth-child(5) { left: 2%; top: 34%; --dur: 15s; --delay: -3s; --dx: 10px; --dy: -10px; --r: -4deg; }
+.logo-float:nth-child(6) { left: 91%; top: 43%; --dur: 16s; --delay: -6s; --dx: -12px; --dy: 8px; --r: 3deg; }
+.logo-float:nth-child(7) { left: 5%; top: 52%; --dur: 11s; --delay: -0s; --dx: 8px; --dy: -12px; --r: -5deg; }
+.logo-float:nth-child(8) { left: 87%; top: 60%; --dur: 12s; --delay: -3s; --dx: -10px; --dy: 10px; --r: 4deg; }
+.logo-float:nth-child(9) { left: 3%; top: 69%; --dur: 13s; --delay: -6s; --dx: 12px; --dy: -8px; --r: -3deg; }
+.logo-float:nth-child(10) { left: 90%; top: 77%; --dur: 14s; --delay: -0s; --dx: -8px; --dy: 14px; --r: 6deg; }
+.logo-float:nth-child(11) { left: 6%; top: 86%; --dur: 15s; --delay: -3s; --dx: 10px; --dy: -10px; --r: -4deg; }
+.logo-float:nth-child(12) { left: 88%; top: 94%; --dur: 16s; --delay: -6s; --dx: -12px; --dy: 8px; --r: 3deg; }
+
+@keyframes logo-drift {
+  from {
+    transform: translateX(var(--tx)) rotate(calc(var(--r) * -1));
+  }
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(var(--tx) + var(--dx))) translateY(var(--dy)) rotate(var(--r));
   }
 }
 
+/* Phones: smaller, close to the edges – they peek out beside (and blur behind) the panels */
+@media (max-width: 719px) {
+  .logo-float {
+    height: 44px;
+    padding: 7px 9px;
+  }
+
+  .logo-float img {
+    height: 28px;
+  }
+
+  .logo-float { --tx: 0%; }
+  .logo-float:nth-child(odd) { left: 4px; right: auto; }
+  .logo-float:nth-child(even) { left: auto; right: 4px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .logo-strip {
-    overflow-x: auto;                /* no movement: swipe/scroll by hand instead */
-  }
-
-  .logo-strip__track {
+  .logo-float {
     animation: none;
-  }
-
-  .logo-strip__list[aria-hidden="true"] {
-    display: none;
   }
 }
 

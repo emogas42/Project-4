@@ -172,8 +172,9 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
   only when served over http(s) (GitHub Pages).
 
 - About (step 8): ADA campus banner on top (photo left, fading to the right, title on the
-  right); a slowly scrolling logo strip (ADA, IYDP, Məkan İnşaat, HTML/CSS/JS, Python, React;
-  pauses on hover, static + swipeable with reduced motion); Shakh_Design Instagram
+  right); logos (ADA, IYDP, Məkan İnşaat, HTML/CSS/JS, Python, React – each twice) spread
+  over the whole page behind the content, mostly in the side margins, each drifting a few px
+  (owner rejected a single scrolling row); still with reduced motion; Shakh_Design Instagram
   screenshot in a phone frame, sticky on the right ≥1000px, after Design on phones.
 - Play page (step 7): the six checkpoint texts live in play.html's summary list
   (#resume-list), copied from "Game checkpoints" in MELUMATLARIM.md. Edit them there only.
