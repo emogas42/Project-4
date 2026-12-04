@@ -4,12 +4,308 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Projects – Elmaddin Gasimov</title>
+  <meta name="description" content="Projects by Elmaddin Gasimov: Logic Gates, Hour of Code and a line-following robot.">
+  <meta name="theme-color" content="#e6edf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12212b" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/projects.css">
 </head>
-<body>
-  <!-- Projects page: not built yet (see CLAUDE.md) -->
+<body class="page-projects">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation: bottom tab bar on mobile, top pill on desktop -->
+  <nav class="tabbar glass" aria-label="Main">
+    <ul class="tabbar__list">
+      <li>
+        <a class="tabbar__link" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg>
+          <span>Home</span>
+        </a>
+      </li>
+      <li>
+        <a class="tabbar__link" href="about.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>
+          <span>About</span>
+        </a>
+      </li>
+      <li>
+        <a class="tabbar__link" href="projects.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          <span>Projects</span>
+        </a>
+      </li>
+      <li>
+        <a class="tabbar__link" href="play.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 0 10c-1.6 0-2.4-1-3.2-2h-3.6c-.8 1-1.6 2-3.2 2A5 5 0 0 1 7 7Z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/></svg>
+          <span>Play</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+
+  <main id="main" class="page">
+    <h1 class="page-title">Projects</h1>
+
+    <div class="projects">
+      <article class="project glass" aria-labelledby="p1-title">
+        <img class="project__cover" src="assets/img/projects/p1/p1-img.jpg" width="1600" height="1200" alt="Our team in the lab, one teammate holding the finished breadboard circuit" loading="lazy" decoding="async">
+        <div class="project__body">
+          <p class="project__eyebrow">Project 1 · Team 69</p>
+          <h2 class="project__title" id="p1-title">Logic Gates</h2>
+          <p class="project__summary">With my team, I built NOT, AND and OR logic gates on a breadboard using transistors, resistors and LEDs. The LED showed the output: on for 1, off for 0.</p>
+          <ul class="tags" aria-label="Tools">
+            <li class="tag">Breadboard</li>
+            <li class="tag">Transistors</li>
+            <li class="tag">Resistors</li>
+            <li class="tag">LEDs</li>
+            <li class="tag">Digital Logic</li>
+            <li class="tag">Teamwork</li>
+          </ul>
+          <button class="project__open" type="button" data-sheet-open="sheet-p1" aria-haspopup="dialog">
+            Details, photos and video <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="project glass" aria-labelledby="p2-title">
+        <img class="project__cover" src="assets/img/projects/p2/p2-together.jpg" width="1600" height="1200" alt="Our team in front of school No. 166 in Lokbatan" loading="lazy" decoding="async">
+        <div class="project__body">
+          <p class="project__eyebrow">Project 2</p>
+          <h2 class="project__title" id="p2-title">Hour of Code</h2>
+          <p class="project__summary">We arrived at Lokbatan school No. 166 and presented an Hour of Code / AI lesson. This lesson is an easy way to teach children programming.</p>
+          <ul class="tags" aria-label="Tools">
+            <li class="tag">Presentation</li>
+            <li class="tag">Laptops</li>
+            <li class="tag">Teaching lesson</li>
+          </ul>
+          <button class="project__open" type="button" data-sheet-open="sheet-p2" aria-haspopup="dialog">
+            Details, photos and video <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="project glass" aria-labelledby="p3-title">
+        <img class="project__cover" src="assets/img/projects/p3/poster-p3-video2.jpg" width="1024" height="576" alt="The EV3 robot following the black tape line on the MakerSpace floor" loading="lazy" decoding="async">
+        <div class="project__body">
+          <p class="project__eyebrow">Project 3 · LEGO EV3 line-following robot, MakeCode</p>
+          <h2 class="project__title" id="p3-title">Robotics</h2>
+          <p class="project__summary">My team programmed a LEGO Mindstorms EV3 robot to follow a black line on its own. It sets itself up at the start, steers smoothly with PD control, and looks for the line again if it loses it.</p>
+          <ul class="tags" aria-label="Tools">
+            <li class="tag">LEGO Mindstorms EV3</li>
+            <li class="tag">Microsoft MakeCode</li>
+            <li class="tag">JavaScript</li>
+            <li class="tag">Color Sensor</li>
+            <li class="tag">Gyro Sensor</li>
+            <li class="tag">PD Control</li>
+            <li class="tag">Robotics</li>
+            <li class="tag">Teamwork</li>
+          </ul>
+          <button class="project__open" type="button" data-sheet-open="sheet-p3" aria-haspopup="dialog">
+            Details, photos and video <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+          </button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer glass">
+    <ul class="site-footer__links">
+      <li>
+        <a class="footer-link" href="https://github.com/emogas42/InfoSystem-Project4.github.io" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>Website source</span>
+        </a>
+      </li>
+      <li>
+        <a class="footer-link" href="https://github.com/emogas42" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg>
+          <span>GitHub</span>
+        </a>
+      </li>
+      <li>
+        <a class="footer-link" href="https://www.linkedin.com/in/elmaddin-gasimov/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16"/><path d="M8 7.8v.01"/><path d="M12 16v-5.5"/><path d="M12 13c0-1.6 1-2.6 2.3-2.6S16 11.3 16 13v3"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </li>
+      <li>
+        <a class="footer-link" href="https://www.instagram.com/shakh_design/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M17 7v.01"/></svg>
+          <span>Instagram (Shakh_Design)</span>
+        </a>
+      </li>
+    </ul>
+    <p class="site-footer__copy">© 2026 Elmaddin Gasimov</p>
+  </footer>
+
+
+  <!-- Bottom sheets (opened from the cards) -->
+  <dialog class="sheet glass" id="sheet-p1" aria-labelledby="sheet-p1-title">
+    <div class="sheet__head">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__title-row">
+        <h2 class="sheet__title" id="sheet-p1-title">Logic Gates</h2>
+        <button class="icon-btn" type="button" data-sheet-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </div>
+    <div class="sheet__body">
+      <section class="sheet__section" aria-label="Photos">
+        <div class="gallery" id="gallery-p1" tabindex="0" aria-label="Photos, scroll sideways">
+              <figure class="gallery__item"><img src="assets/img/projects/p1/p1-img.jpg" width="1600" height="1200" alt="Our team in the lab, one teammate holding the finished breadboard circuit" loading="lazy" decoding="async"></figure>
+              <figure class="gallery__item"><img src="assets/img/projects/p1/p1-img2.jpg" width="1200" height="1600" alt="Wiring a logic gate on the breadboard with yellow jumper wires and a red LED" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="gallery-nav">
+          <button class="icon-btn" type="button" data-gallery-prev="gallery-p1" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button>
+          <button class="icon-btn" type="button" data-gallery-next="gallery-p1" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+      </section>
+      <section class="sheet__section">
+        <h3 class="sheet__section-title">About the project</h3>
+        <div class="sheet__text">
+          <p>This was our first team project in SITE 1101. The goal was to see how a computer works at the lowest level by building basic logic gates ourselves instead of only drawing them.</p>
+          <p>We were a team of 4: me, Rashad Asgarov, Duyghu Asgarova and Nihad Mammadzade. My part was building the NOT gate and wiring. I also helped with the OR gate when we were confused because of placing the button in the wrong direction: vertically instead of horizontally.</p>
+          <p>We used transistors as switches, resistors to limit the current, and LEDs to show the output, and we tested each gate against its truth table.</p>
+          <p>The hardest part was the LED not turning on – it is an anguish to analyze the breadboard again to find one little mistake that does not let the LED turn on – and we fixed it by replacing the broken resistor with a new one and placing the switch button horizontally.</p>
+          <p>I learned that every app I use comes down to many tiny switches like these, and the CPU is a set of millions of tiny transistors and logic gates that we hardly build.</p>
+        </div>
+        <ul class="tags" aria-label="Tools">
+          <li class="tag">Breadboard</li>
+          <li class="tag">Transistors</li>
+          <li class="tag">Resistors</li>
+          <li class="tag">LEDs</li>
+          <li class="tag">Digital Logic</li>
+          <li class="tag">Teamwork</li>
+        </ul>
+      </section>
+      <section class="sheet__section">
+        <h3 class="sheet__section-title">Video</h3>
+        <div class="media-list">
+              <div class="video-embed">
+                <iframe src="https://www.youtube-nocookie.com/embed/R4L-VfKTRec" title="Logic Gates – Team 69 project video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <video class="video" controls playsinline preload="metadata" poster="assets/img/projects/p1/poster-p1-video.jpg" width="1024" height="576">
+                <source src="assets/video/p1/p1-video.mp4" type="video/mp4">
+                Your browser can't play this video. <a href="assets/video/p1/p1-video.mp4">Download it</a>.
+              </video>
+              <video class="video video--portrait" controls playsinline preload="metadata" poster="assets/img/projects/p1/poster-p1-video3.jpg" width="576" height="1024">
+                <source src="assets/video/p1/p1-video3.mp4" type="video/mp4">
+                Your browser can't play this video. <a href="assets/video/p1/p1-video3.mp4">Download it</a>.
+              </video>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="sheet glass" id="sheet-p2" aria-labelledby="sheet-p2-title">
+    <div class="sheet__head">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__title-row">
+        <h2 class="sheet__title" id="sheet-p2-title">Hour of Code</h2>
+        <button class="icon-btn" type="button" data-sheet-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </div>
+    <div class="sheet__body">
+      <section class="sheet__section" aria-label="Photos">
+        <div class="gallery" id="gallery-p2" tabindex="0" aria-label="Photos, scroll sideways">
+              <figure class="gallery__item"><img src="assets/img/projects/p2/p2-together.jpg" width="1600" height="1200" alt="Our team in front of school No. 166 in Lokbatan" loading="lazy" decoding="async"></figure>
+              <figure class="gallery__item"><img src="assets/img/projects/p2/p2-img-certificates.jpg" width="1600" height="1200" alt="Students of school No. 166 holding their Hour of Code certificates, with our team" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="gallery-nav">
+          <button class="icon-btn" type="button" data-gallery-prev="gallery-p2" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button>
+          <button class="icon-btn" type="button" data-gallery-next="gallery-p2" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+      </section>
+      <section class="sheet__section">
+        <h3 class="sheet__section-title">About the project</h3>
+        <div class="sheet__text">
+          <p>We arrived at Lokbatan school No. 166 and presented an Hour of Code / AI lesson. This lesson is an easy way to teach children programming. We taught children the usage of logic blocks in order to control the bug in an effective way, and basic coding ideas with Microsoft MakeCode.</p>
+        </div>
+        <ul class="tags" aria-label="Tools">
+          <li class="tag">Presentation</li>
+          <li class="tag">Laptops</li>
+          <li class="tag">Teaching lesson</li>
+        </ul>
+      </section>
+      <section class="sheet__section">
+        <h3 class="sheet__section-title">Video</h3>
+        <div class="media-list">
+              <!-- YouTube video will be added later: copy a .video-embed block from Project 1 -->
+              <video class="video" controls playsinline preload="metadata" poster="assets/img/projects/p2/poster-p2-video.jpg" width="1024" height="576">
+                <source src="assets/video/p2/p2-video.mp4" type="video/mp4">
+                Your browser can't play this video. <a href="assets/video/p2/p2-video.mp4">Download it</a>.
+              </video>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="sheet glass" id="sheet-p3" aria-labelledby="sheet-p3-title">
+    <div class="sheet__head">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__title-row">
+        <h2 class="sheet__title" id="sheet-p3-title">Robotics</h2>
+        <button class="icon-btn" type="button" data-sheet-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </div>
+    <div class="sheet__body">
+      <section class="sheet__section" aria-label="Photos">
+        <div class="gallery" id="gallery-p3" tabindex="0" aria-label="Photos, scroll sideways">
+              <figure class="gallery__item"><img src="assets/img/projects/p3/poster-p3-video2.jpg" width="1024" height="576" alt="The EV3 robot following the black tape line on the MakerSpace floor" loading="lazy" decoding="async"></figure>
+              <figure class="gallery__item"><img src="assets/img/projects/p3/poster-p3-video1.jpg" width="576" height="1024" alt="A teammate connecting the EV3 robot to the laptop to upload the program" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="gallery-nav">
+          <button class="icon-btn" type="button" data-gallery-prev="gallery-p3" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button>
+          <button class="icon-btn" type="button" data-gallery-next="gallery-p3" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+      </section>
+      <section class="sheet__section">
+        <h3 class="sheet__section-title">About the project</h3>
+        <div class="sheet__text">
+          <p>We worked in ADA's MakerSpace (B011) and had only three one-hour lab visits, so we wrote most of the program before each visit and used lab time for testing. We used the "artist robot" base model with a color sensor and a gyro sensor, and programmed it in JavaScript in Microsoft MakeCode.</p>
+          <h4>How it works</h4>
+          <ul>
+            <li><strong>Calibration:</strong> at the start, the robot turns left and right over the line and records the darkest and brightest readings, so it adapts to the surface and the light in the room. While turning, it also checks whether the gyro sensor actually reacts. If it doesn't, the robot switches to measuring its turns with the wheel motors.</li>
+            <li><strong>Following:</strong> the robot follows the edge of the line, not its middle. It calculates how far it is from the edge and steers with a PD controller (proportional + derivative). A small dead zone and a limit on how fast the steering can change stop it from wobbling, and it speeds up on straight parts and slows down in turns.</li>
+            <li><strong>Losing the line:</strong> if the robot loses the line, it first searches to the right, then to the left. After several dead ends it stops.</li>
+            <li><strong>Settings menu:</strong> we built a menu on the EV3 screen so we could change speed, KP, KD and the other values with the brick's buttons. That way we didn't have to re-upload the program after every test.</li>
+          </ul>
+          <p>My part was writing the calibration and tuning KP and KD. We worked together on every side of the project: sometimes we tried my code, sometimes Rashad's; sometimes I tested, sometimes Nihad.</p>
+          <p>The hardest part was the robot zig-zagging and losing its direction in the broad part of the line that should be followed, and we solved it with the help of Claude.</p>
+        </div>
+        <ul class="tags" aria-label="Tools">
+          <li class="tag">LEGO Mindstorms EV3</li>
+          <li class="tag">Microsoft MakeCode</li>
+          <li class="tag">JavaScript</li>
+          <li class="tag">Color Sensor</li>
+          <li class="tag">Gyro Sensor</li>
+          <li class="tag">PD Control</li>
+          <li class="tag">Robotics</li>
+          <li class="tag">Teamwork</li>
+        </ul>
+      </section>
+      <section class="sheet__section">
+        <h3 class="sheet__section-title">Video</h3>
+        <div class="media-list">
+              <div class="video-embed">
+                <iframe src="https://www.youtube-nocookie.com/embed/eXMsBifDjJ4" title="Robotics – line-following robot video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <video class="video video--portrait" controls playsinline preload="metadata" poster="assets/img/projects/p3/poster-p3-video1.jpg" width="576" height="1024">
+                <source src="assets/video/p3/p3-video1.mp4" type="video/mp4">
+                Your browser can't play this video. <a href="assets/video/p3/p3-video1.mp4">Download it</a>.
+              </video>
+              <video class="video" controls playsinline preload="metadata" poster="assets/img/projects/p3/poster-p3-video2.jpg" width="1024" height="576">
+                <source src="assets/video/p3/p3-video2.mp4" type="video/mp4">
+                Your browser can't play this video. <a href="assets/video/p3/p3-video2.mp4">Download it</a>.
+              </video>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
   <script src="js/main.js" defer></script>
+  <script src="js/projects.js" defer></script>
 </body>
 </html>

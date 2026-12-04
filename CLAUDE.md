@@ -53,10 +53,11 @@ css/
 js/
   main.js           nav active state, avatar fallback, small shared helpers
   background.js     Vanta BIRDS layer (Home only)
+  projects.js       bottom sheets (open/close/drag), gallery buttons, stops videos on close
   game/             gamified resume (play.html) files
 assets/
   img/other/        linkedinphoto.jpg (profile photo, used on Home)
-  img/projects/p1   p2   p3     project photos
+  img/projects/p1   p2   p3     project photos + video posters (poster-*.jpg, frames taken from the videos)
   video/p1  p2  p3              project videos (keep each file well under 100 MB)
   sounds/           game sounds
   icons/            favicon, app icons (UI icons are inline SVG, not files)
@@ -150,11 +151,15 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
 - About layout: iOS Settings–style grouped lists (`.group` / `.list` / `.cell` in
   components.css); rows expand with native `<details>` (no JS).
 
+- Projects (step 5): P1 "My part" and "I learned" and P3 "My part was writing the calibration
+  and tuning KP and KD" were confirmed by the owner (the "e.g." markers were his answers).
+- Projects page: cards (cover, title, short text, tags) + one native `<dialog class="sheet">`
+  per project with gallery, full text and video. YouTube embeds use youtube-nocookie.com;
+  local videos are H.264/AAC (plays on iPhone). YouTube embeds don't play from file://,
+  only when served over http(s) (GitHub Pages).
+
 ## 6. Open questions (ask the owner before using)
-- Project 3 has no photos yet (`assets/img/projects/p3/` is empty).
-- Project 2: "Full description" is empty; no YouTube link yet (use the local video
-  `assets/video/p2/p2-video.mp4`, leave room for a link later).
-- Project 1: team size, "my part", "I learned" still contain `[ ]` / `e.g.` markers –
-  confirm the final wording.
-- Project 3: "my part" still starts with "e.g."; "solved it by help of claude" – confirm wording.
-- Project 1 has a YouTube link and two local videos – which to show?
+- Project 3 has no photos: its cover and gallery use frames from its own videos.
+- Project 2: "Full description" is empty (the sheet shows the short text); no YouTube link
+  yet – a comment in projects.html marks where the embed goes.
+- No extra projects listed in MELUMATLARIM.md.

@@ -5,6 +5,10 @@
    3. Footer             6. Birds background layer
                          7. Page title
                          8. Grouped list (iOS Settings style)
+                         9. Icon button
+                        10. Bottom sheet
+                        11. Gallery (swipeable)
+                        12. Video
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -464,4 +468,251 @@ details[open] > summary .cell__chevron {
   color: var(--text);
   font-size: var(--fs-sm);
   font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   9. Icon button – small round button (close, prev/next)
+   -------------------------------------------------------------------------- */
+.icon-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--dur-fast);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn:hover {
+  background: var(--tab-active-bg);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Bottom sheet – native <dialog class="sheet glass"> (js/projects.js)
+   -------------------------------------------------------------------------- */
+html:has(.sheet[open]) {
+  overflow: hidden;                 /* no page scroll behind an open sheet */
+}
+
+.sheet {
+  inset: auto 0 0 0;
+  width: min(100%, 760px);
+  max-width: 100%;
+  max-height: min(92dvh, 960px);
+  margin: 0 auto;
+  padding: 0;
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--sheet-bg);
+  overflow: hidden;
+}
+
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheet-up 0.38s var(--ease);
+}
+
+.sheet.is-closing {
+  animation: sheet-down 0.24s ease-in forwards;
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sheet[open]::backdrop {
+  animation: fade-in 0.3s ease;
+}
+
+.sheet.is-closing::backdrop {
+  animation: fade-out 0.24s ease forwards;
+}
+
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes sheet-down { to { transform: translateY(100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* Header: drag handle + title + close button. Drag it down to close. */
+.sheet__head {
+  flex: none;
+  padding: var(--space-2) var(--space-4) var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--separator);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sheet__handle {
+  width: 36px;
+  height: 5px;
+  margin: 0 auto var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--text-2);
+  opacity: 0.35;
+}
+
+.sheet__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sheet__title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.sheet__body {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-5) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet__section {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sheet__section-title {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sheet__text {
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--fs-md);
+}
+
+.sheet__text h4 {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-md);
+}
+
+.sheet__text ul {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.2em;
+}
+
+/* --------------------------------------------------------------------------
+   11. Gallery – horizontal scroll-snap, swipe on touch, buttons on desktop
+   -------------------------------------------------------------------------- */
+.gallery {
+  display: flex;
+  gap: var(--space-3);
+  margin-inline: calc(-1 * var(--space-5));
+  padding-inline: var(--space-5);
+  scroll-padding-inline: var(--space-5);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.gallery__item {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.gallery__item img {
+  width: auto;
+  height: min(48vh, 340px);
+  max-width: calc(100vw - 2 * var(--space-5));
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background: var(--fill);
+}
+
+.gallery-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (hover: none) {
+  .gallery-nav {
+    display: none;                  /* phones: just swipe */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Video – local <video> and responsive YouTube embed
+   -------------------------------------------------------------------------- */
+.media-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.video {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: #000;
+}
+
+.video--portrait {
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  margin-inline: auto;
+}
+
+.video-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #000;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.media-caption {
+  margin-top: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
 }

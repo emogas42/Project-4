@@ -1,0 +1,117 @@
+/* ==========================================================================
+   pages/projects.css – project cards
+   (the bottom sheet, gallery and video styles are in components.css)
+   ========================================================================== */
+
+.page-projects {
+  --content-w: 920px;
+}
+
+.projects {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* ---- Card: the whole card opens the sheet (button stretched over it) ---- */
+.project {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur);
+}
+
+.project:hover {
+  transform: translateY(-2px);
+}
+
+.project:active {
+  transform: scale(0.99);
+}
+
+.project:has(.project__open:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.project__cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--fill);
+}
+
+.project__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.project__eyebrow {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.project__title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+}
+
+.project__summary {
+  font-size: var(--fs-md);
+}
+
+.project__open {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--tab-active-bg);
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.project__open svg {
+  width: 14px;
+  height: 14px;
+}
+
+.project__open:focus-visible {
+  outline: none;                    /* the whole card shows the focus ring */
+}
+
+/* stretch the button's click area over the whole card */
+.project__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Tablet / desktop: photo on the left, text on the right ---- */
+@media (min-width: 720px) {
+  .project {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .project__cover {
+    height: 100%;
+    min-height: 280px;
+    aspect-ratio: auto;
+  }
+
+  .project__body {
+    align-content: center;
+    padding: var(--space-6);
+  }
+}

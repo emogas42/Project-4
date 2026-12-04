@@ -55,6 +55,8 @@
   --glass-highlight: rgba(255, 255, 255, 0.85);
   --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
   --separator: rgba(60, 60, 67, 0.18);  /* hairlines between rows */
+  --sheet-bg: rgba(246, 247, 250, 0.94); /* bottom sheet: nearly opaque for long text */
+  --fill: rgba(120, 120, 128, 0.16);     /* small round buttons (iOS fill) */
 
   /* ---- Text ---- */
   --text: #111114;
@@ -99,6 +101,8 @@
     --glass-highlight: rgba(255, 255, 255, 0.14);
     --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     --separator: rgba(255, 255, 255, 0.12);
+    --sheet-bg: rgba(30, 30, 34, 0.94);
+    --fill: rgba(120, 120, 128, 0.32);
 
     --text: #f5f5f7;
     --text-2: #d1d1d6;

@@ -23,6 +23,7 @@ css/components.css   glass card, navigation, footer, buttons
 css/pages/           page-specific styles
 js/main.js           shared scripts (active nav link, helpers)
 js/background.js     Vanta.js birds background (Home page only)
+js/projects.js       project bottom sheets, gallery, video handling
 js/game/             gamified resume
 assets/img/          profile photo, project photos (projects/p1..p3)
 assets/video/        project videos (p1..p3)
