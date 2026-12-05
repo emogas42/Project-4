@@ -15,8 +15,10 @@ LF.UI = (function () {
 
   var ROBOT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="2.5"/><path d="M9 11.5h.01M15 11.5h.01"/><path d="M12 7V4M10 4h4"/><path d="M3 11v3M21 11v3"/></svg>';
 
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   /* ---- Banners: one at a time, like iOS notifications ---- */
-  var queue = [], showing = false, timers = [];
+  var queue = [], showing = false, timers = [], flying = [];
 
   function banner(item, number, total) {
     queue.push({ item: item, number: number, total: total });
@@ -40,33 +42,106 @@ LF.UI = (function () {
     el.querySelector('.banner__meta').textContent = 'Checkpoint ' + b.number + ' of ' + b.total;
     el.querySelector('.banner__title').textContent = b.item.title;
     el.querySelector('.banner__text').textContent = b.item.text;
+
+    // the checkpoint's photo, shown large in the banner
+    var photo = null;
+    if (b.item.photo) {
+      photo = b.item.photo.cloneNode(false);
+      photo.className = b.item.photo.className.replace(/resume-item__thumb/g, 'banner__photo');
+      photo.removeAttribute('loading');
+      el.querySelector('.notification__body').appendChild(photo);
+    }
     bannerArea.appendChild(el);
 
     el.getBoundingClientRect();          // let the start position apply first
     el.classList.add('is-visible');
 
     timers.push(setTimeout(function () {
+      if (photo) flyToCollected(photo, b.item);
       el.classList.remove('is-visible');
       timers.push(setTimeout(function () {
         el.remove();
         next();
       }, 450));
-    }, 3200));
+    }, photo ? 4200 : 3200));
+  }
+
+  /* The banner photo fades and flies to its small copy in "Collected".
+     If that list is off screen (phones) or motion is reduced, it only fades. */
+  function flyToCollected(photo, item) {
+    var thumb = item.collectedEl && item.collectedEl.querySelector('.resume-item__thumb');
+    if (!thumb) return;
+    var from = photo.getBoundingClientRect();
+    var to = thumb.getBoundingClientRect();
+    var onScreen = to.width > 0 && to.top >= 0 && to.bottom <= window.innerHeight &&
+                   to.left >= 0 && to.right <= window.innerWidth;
+
+    if (reduceMotion.matches || !onScreen || !from.width) {
+      thumb.classList.remove('is-pending');
+      return;
+    }
+
+    var fly = photo.cloneNode(false);
+    fly.className = photo.className + ' fly-photo';
+    fly.setAttribute('alt', '');
+    fly.setAttribute('aria-hidden', 'true');
+    fly.style.left = from.left + 'px';
+    fly.style.top = from.top + 'px';
+    fly.style.width = from.width + 'px';
+    fly.style.height = from.height + 'px';
+    document.body.appendChild(fly);
+    photo.style.visibility = 'hidden';      // the copy takes its place
+    flying.push(fly);
+
+    fly.getBoundingClientRect();
+    fly.classList.add('is-flying');
+    fly.style.left = to.left + 'px';
+    fly.style.top = to.top + 'px';
+    fly.style.width = to.width + 'px';
+    fly.style.height = to.height + 'px';
+
+    timers.push(setTimeout(function () {
+      thumb.classList.remove('is-pending');
+      fly.remove();
+      flying = flying.filter(function (f) { return f !== fly; });
+    }, 750));
   }
 
   function clearBanners() {
     queue = [];
     timers.forEach(clearTimeout);
     timers = [];
+    flying.forEach(function (f) { f.remove(); });
+    flying = [];
     bannerArea.innerHTML = '';
     showing = false;
+    Array.prototype.forEach.call(collected.querySelectorAll('.is-pending'), function (t) {
+      t.classList.remove('is-pending');
+    });
   }
 
   /* ---- Collected list (copies the item from the resume list) ---- */
   function addCollected(item) {
-    collected.appendChild(item.el.cloneNode(true));
+    var copy = item.el.cloneNode(true);
+    var thumb = copy.querySelector('.resume-item__thumb');
+    if (thumb) {
+      thumb.classList.add('is-pending');    // appears when the banner photo arrives
+      thumb.removeAttribute('loading');
+    }
+    item.collectedEl = copy;
+    collected.appendChild(copy);
     empty.hidden = true;
   }
+
+  /* Load the checkpoint photos once the page is ready, so banners show them at once */
+  function preload() {
+    Array.prototype.forEach.call(document.querySelectorAll('#resume-list .resume-item__thumb'), function (img) {
+      var i = new Image();
+      i.src = img.currentSrc || img.src;
+    });
+  }
+  if (document.readyState === 'complete') preload();
+  else window.addEventListener('load', preload);
 
   function setProgress(n, total) {
     progress.textContent = n + ' / ' + total;

@@ -160,6 +160,43 @@
   line-height: 1.35;
 }
 
+/* the checkpoint's photo inside the banner */
+.banner__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+  aspect-ratio: 16 / 10;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: #fff;
+}
+
+@media (max-width: 599px) {
+  .banner__photo {
+    max-height: 110px;
+  }
+}
+
+/* the same photo on its way to the "Collected" list (js/game/ui.js) */
+.fly-photo {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  pointer-events: none;
+  box-shadow: var(--glass-shadow);
+}
+
+.fly-photo.is-flying {
+  transition: left 0.7s var(--ease), top 0.7s var(--ease), width 0.7s var(--ease),
+              height 0.7s var(--ease), border-radius 0.7s var(--ease), opacity 0.7s;
+  border-radius: 8px;
+  opacity: 0.85;
+}
+
 /* ---- Line lost ---- */
 .line-lost {
   position: absolute;
@@ -316,9 +353,46 @@ kbd {
 
 .resume-item {
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: 28px 1fr auto;
   gap: var(--space-3);
   align-items: start;
+}
+
+/* small photo at the end of a resume row */
+.resume-item__thumb {
+  width: 64px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(60, 80, 105, 0.18);
+  transition: opacity 0.3s;
+}
+
+.resume-item__thumb--top,
+.banner__photo--top {
+  object-position: top;
+}
+
+.resume-item__thumb--logo,
+.banner__photo--logo {
+  padding: 4px 6px;
+  object-fit: contain;
+}
+
+.resume-item__thumb.is-pending {
+  opacity: 0;
+}
+
+/* the narrow "Collected" card: photo under the text, so the text keeps its width */
+.collected .resume-item {
+  grid-template-columns: 28px 1fr;
+}
+
+.collected .resume-item__thumb {
+  grid-column: 2;
+  width: 112px;
+  height: 70px;
 }
 
 .resume-item__num {

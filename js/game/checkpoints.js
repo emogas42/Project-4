@@ -17,10 +17,13 @@ LF.Checkpoints = (function () {
       // spread evenly along the line, the last one well before the finish
       var s = Track.length * (i + 1) / (all.length + 1);
       var p = Track.at(s);
+      var photo = li.querySelector('.resume-item__thumb');   // optional
       return {
         el: li,
         title: li.querySelector('.resume-item__title').textContent.trim(),
         text: li.querySelector('.resume-item__text').textContent.trim(),
+        photo: photo,
+        collectedEl: null,                                   // its copy in "Collected"
         s: s,
         x: p.x,
         y: p.y,
@@ -29,7 +32,7 @@ LF.Checkpoints = (function () {
     });
 
   function reset() {
-    items.forEach(function (c) { c.collected = false; });
+    items.forEach(function (c) { c.collected = false; c.collectedEl = null; });
   }
 
   /* Mark every checkpoint up to distance s as collected; return the new ones */

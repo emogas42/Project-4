@@ -14,3 +14,6 @@ desktop.ini
 
 # Large original images (web-sized copies live in assets/img/about/)
 assets/img/other/*.png
+
+# Original phone photos (web-sized copies live in assets/img/about/ and assets/img/play/)
+assets/img/other/*.jpeg
