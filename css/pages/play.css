@@ -31,7 +31,25 @@
 
 @media (min-width: 900px) {
   .play-layout {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  /* Collected: as tall as the game, the list scrolls inside */
+  .collected-card {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: clamp(420px, 64dvh, 680px);
+  }
+
+  .collected {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: var(--space-1);
   }
 }
 
@@ -115,7 +133,7 @@
   z-index: 3;
   top: 60px;
   left: 50%;
-  width: min(100% - 2 * var(--space-3), 420px);
+  width: min(100% - 2 * var(--space-3), 480px);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -165,8 +183,8 @@
 .banner__photo {
   flex: none;
   align-self: center;
-  width: 92px;
-  height: 64px;
+  width: 132px;
+  height: 92px;
   border-radius: var(--radius-sm);
   object-fit: cover;
   background: #fff;
@@ -187,8 +205,8 @@
   }
 
   .banner__photo {
-    width: 64px;
-    height: 46px;
+    width: 92px;
+    height: 64px;
   }
 
   .banner__text {
@@ -400,15 +418,22 @@ kbd {
   opacity: 0;
 }
 
-/* the narrow "Collected" card: photo under the text, so the text keeps its width */
+/* "Collected" card: the photo under the text, across the whole card width */
 .collected .resume-item {
   grid-template-columns: 28px 1fr;
 }
 
 .collected .resume-item__thumb {
-  grid-column: 2;
-  width: 112px;
-  height: 70px;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+}
+
+.collected .resume-item__thumb--logo {
+  aspect-ratio: 16 / 6;
+  padding: var(--space-3);
 }
 
 .resume-item__num {

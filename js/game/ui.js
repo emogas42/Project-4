@@ -130,6 +130,7 @@ LF.UI = (function () {
     }
     item.collectedEl = copy;
     collected.appendChild(copy);
+    collected.scrollTop = collected.scrollHeight;   // newest item in view (list scrolls on wide screens)
     empty.hidden = true;
   }
 
