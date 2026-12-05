@@ -104,17 +104,19 @@
 }
 
 .logo-float:nth-child(1) { left: 3%; top: 3%; --dur: 11s; --delay: -0s; --dx: 8px; --dy: -12px; --r: -5deg; }
-.logo-float:nth-child(2) { left: 90%; top: 8%; --dur: 12s; --delay: -3s; --dx: -10px; --dy: 10px; --r: 4deg; }
+.logo-float:nth-child(2) { left: 90%; top: 10%; --dur: 12s; --delay: -3s; --dx: -10px; --dy: 10px; --r: 4deg; }
 .logo-float:nth-child(3) { left: 6%; top: 17%; --dur: 13s; --delay: -6s; --dx: 12px; --dy: -8px; --r: -3deg; }
-.logo-float:nth-child(4) { left: 88%; top: 25%; --dur: 14s; --delay: -0s; --dx: -8px; --dy: 14px; --r: 6deg; }
-.logo-float:nth-child(5) { left: 2%; top: 34%; --dur: 15s; --delay: -3s; --dx: 10px; --dy: -10px; --r: -4deg; }
-.logo-float:nth-child(6) { left: 91%; top: 43%; --dur: 16s; --delay: -6s; --dx: -12px; --dy: 8px; --r: 3deg; }
-.logo-float:nth-child(7) { left: 5%; top: 52%; --dur: 11s; --delay: -0s; --dx: 8px; --dy: -12px; --r: -5deg; }
-.logo-float:nth-child(8) { left: 87%; top: 60%; --dur: 12s; --delay: -3s; --dx: -10px; --dy: 10px; --r: 4deg; }
-.logo-float:nth-child(9) { left: 3%; top: 69%; --dur: 13s; --delay: -6s; --dx: 12px; --dy: -8px; --r: -3deg; }
-.logo-float:nth-child(10) { left: 90%; top: 77%; --dur: 14s; --delay: -0s; --dx: -8px; --dy: 14px; --r: 6deg; }
-.logo-float:nth-child(11) { left: 6%; top: 86%; --dur: 15s; --delay: -3s; --dx: 10px; --dy: -10px; --r: -4deg; }
-.logo-float:nth-child(12) { left: 88%; top: 94%; --dur: 16s; --delay: -6s; --dx: -12px; --dy: 8px; --r: 3deg; }
+.logo-float:nth-child(4) { left: 88%; top: 24%; --dur: 14s; --delay: -0s; --dx: -8px; --dy: 14px; --r: 6deg; }
+.logo-float:nth-child(5) { left: 2%; top: 31%; --dur: 15s; --delay: -3s; --dx: 10px; --dy: -10px; --r: -4deg; }
+.logo-float:nth-child(6) { left: 91%; top: 38%; --dur: 16s; --delay: -6s; --dx: -12px; --dy: 8px; --r: 3deg; }
+.logo-float:nth-child(7) { left: 5%; top: 45%; --dur: 11s; --delay: -0s; --dx: 9px; --dy: 11px; --r: 5deg; }
+.logo-float:nth-child(8) { left: 87%; top: 52%; --dur: 12s; --delay: -3s; --dx: -8px; --dy: -12px; --r: -5deg; }
+.logo-float:nth-child(9) { left: 3%; top: 59%; --dur: 13s; --delay: -6s; --dx: 10px; --dy: 10px; --r: 4deg; }
+.logo-float:nth-child(10) { left: 90%; top: 66%; --dur: 14s; --delay: -0s; --dx: -12px; --dy: -8px; --r: -3deg; }
+.logo-float:nth-child(11) { left: 6%; top: 73%; --dur: 15s; --delay: -3s; --dx: 8px; --dy: 14px; --r: 6deg; }
+.logo-float:nth-child(12) { left: 88%; top: 80%; --dur: 16s; --delay: -6s; --dx: -10px; --dy: -10px; --r: -4deg; }
+.logo-float:nth-child(13) { left: 2%; top: 87%; --dur: 11s; --delay: -0s; --dx: 12px; --dy: 8px; --r: 3deg; }
+.logo-float:nth-child(14) { left: 91%; top: 94%; --dur: 12s; --delay: -3s; --dx: -9px; --dy: 11px; --r: 5deg; }
 
 @keyframes logo-drift {
   from {
@@ -196,6 +198,42 @@
   width: 100%;
   height: auto;
   border-radius: 37px;
+}
+
+/* ---- Photos inside expanded rows ---- */
+.list__figure {
+  margin: var(--space-3) 0 0;
+}
+
+.list__figure img,
+.list__photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 10px rgba(60, 80, 105, 0.15);
+}
+
+.list__figure--small {
+  max-width: 280px;
+}
+
+.list__figure figcaption {
+  margin-top: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+.list__photos {
+  display: grid;
+  grid-template-columns: 3fr 4fr;   /* portrait + landscape photo, same height */
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.list__photos img {
+  height: 100%;
+  object-fit: cover;
 }
 
 .ig-aside__caption {

@@ -1,7 +1,7 @@
 # Elmaddin Gasimov – Portfolio
 
 Personal portfolio website for **SITE 1101 – Principles of Information Systems**, ADA University.
-Hosted on GitHub Pages.
+Live site (GitHub Pages): https://emogas42.github.io/InfoSystem-Project4.github.io/
 
 ## Pages
 | File | Content |
@@ -9,7 +9,7 @@ Hosted on GitHub Pages.
 | `index.html` | Home: profile photo and short intro |
 | `about.html` | Education, work, volunteering, design, skills |
 | `projects.html` | Project 1 (Logic Gates), Project 2 (Hour of Code), Project 3 (Robotics) |
-| `play.html` | "Line Follower": drive a robot along a line and collect resume checkpoints (based on Project 3) |
+| `play.html` | "Line Follower": drive a robot along a line and collect 8 resume checkpoints (based on Project 3). Each checkpoint shows a photo, which then flies into the "Collected" list |
 
 ## Tech
 Plain HTML, CSS and vanilla JavaScript. No frameworks, no build step.
@@ -25,13 +25,27 @@ js/main.js           shared scripts (active nav link, helpers)
 js/background.js     Vanta.js birds background (Home page only)
 js/projects.js       project bottom sheets, gallery, video handling
 js/game/             "Line Follower" game (track, robot, checkpoints, ui, main)
-assets/img/          profile photo, project photos (projects/p1..p3)
+assets/img/          profile photo, About photos and logos (about/), checkpoint photos (play/),
+                     project photos (projects/p1..p3)
 assets/video/        project videos (p1..p3)
 assets/sounds/       game sounds (Kenney, CC0)
 assets/icons/        favicon and icons
 ```
 
-## Run locally
-Open `index.html` in a browser, or serve the folder with any static server.
+## Game checkpoints
+The checkpoint texts and photos live in one place: the `#resume-list` in `play.html`
+(one `<li class="resume-item">` per checkpoint, with an optional `<img class="resume-item__thumb">`).
+`js/game/checkpoints.js` reads them from there, so a checkpoint is added or changed only in that list.
 
-*This README will be completed when the site is finished.*
+## Run locally
+Open `index.html` in a browser, or serve the folder with any static server
+(e.g. `python -m http.server`). YouTube videos only play when the site is served over http(s).
+
+## Publish on GitHub Pages
+```
+git remote add origin https://github.com/emogas42/InfoSystem-Project4.github.io.git
+git push -u origin main
+```
+Then on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch →
+Branch: `main`, folder `/ (root)` → Save**. After a minute or two the site is live at the link above.
+All paths are relative, so the site works under the `/InfoSystem-Project4.github.io/` sub-path.

@@ -65,7 +65,8 @@ assets/
   img/other/        linkedinphoto.jpg (profile photo, used on Home); the large original .png
                     files here are git-ignored – use the web copies in img/about/
   img/about/        ada-campus.jpg (About banner), shakh-design-instagram.jpg (screenshot,
-                    other people's usernames blurred), logos/ (trimmed, 160px high)
+                    other people's usernames blurred), aspa-certificate.jpg, logos/ (trimmed, 160px high)
+  img/play/         checkpoint photos (gta-yasamal, aspa-certificates, iydp-site-hero), also used on About
   img/projects/p1   p2   p3     project photos + video posters (poster-*.jpg, frames taken from the videos)
   video/p1  p2  p3              project videos (keep each file well under 100 MB)
   sounds/           game sounds: checkpoint.ogg, finish.ogg, lost.ogg (+ .mp3 for older iPhones)
@@ -176,8 +177,17 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
   over the whole page behind the content, mostly in the side margins, each drifting a few px
   (owner rejected a single scrolling row); still with reduced motion; Shakh_Design Instagram
   screenshot in a phone frame, sticky on the right ≥1000px, after Design on phones.
-- Play page (step 7): the six checkpoint texts live in play.html's summary list
+- Play page (step 7): the checkpoint texts live in play.html's summary list
   (#resume-list), copied from "Game checkpoints" in MELUMATLARIM.md. Edit them there only.
+- Step 9: 8 checkpoints, in this order (owner): Childhood (GTA Baku Yasamal photo, text from
+  About "Why IT"), ADA University, Shakh_Design (right after ADA), ASPA courses ("Learned HTML,
+  CSS, JavaScript and React at ASPA Education Center."), Freelance, IYDP website, IYDP PR,
+  Now learning. A checkpoint's photo is an optional `<img class="resume-item__thumb">` in its
+  <li>; the banner shows it large, then it flies to the Collected list (fade only with reduced
+  motion or when the list is off screen). GTA photo stays unblurred (owner's choice).
+- About (step 9): ASPA row in Education (two certificate photos), GTA photo in "Why IT",
+  IYDP site screenshot in the IYDP website row, ASPA logo added to the floating logos (14 tiles).
+- Publishing: the owner pushes himself; Pages URL https://emogas42.github.io/InfoSystem-Project4.github.io/
 
 ## 6. Open questions (ask the owner before using)
 - Sound files are not downloaded yet (game is silent until they are added).
