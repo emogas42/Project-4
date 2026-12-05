@@ -160,22 +160,40 @@
   line-height: 1.35;
 }
 
-/* the checkpoint's photo inside the banner */
+/* the checkpoint's photo: small, on the right, so the banner stays short
+   and does not cover the robot in the middle of the stage */
 .banner__photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 150px;
-  aspect-ratio: 16 / 10;
-  margin-top: var(--space-2);
+  flex: none;
+  align-self: center;
+  width: 92px;
+  height: 64px;
   border-radius: var(--radius-sm);
   object-fit: cover;
   background: #fff;
 }
 
+/* long texts: at most 3 lines in the banner (the full text is in Collected) */
+.banner__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
 @media (max-width: 599px) {
+  .banner {
+    padding: var(--space-2) var(--space-3);
+  }
+
   .banner__photo {
-    max-height: 110px;
+    width: 64px;
+    height: 46px;
+  }
+
+  .banner__text {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 }
 
@@ -184,8 +202,6 @@
   position: fixed;
   z-index: 60;
   margin: 0;
-  max-height: none;
-  aspect-ratio: auto;
   pointer-events: none;
   box-shadow: var(--glass-shadow);
 }

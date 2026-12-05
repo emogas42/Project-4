@@ -43,13 +43,13 @@ LF.UI = (function () {
     el.querySelector('.banner__title').textContent = b.item.title;
     el.querySelector('.banner__text').textContent = b.item.text;
 
-    // the checkpoint's photo, shown large in the banner
+    // the checkpoint's photo, small on the right side of the banner (keeps the robot visible)
     var photo = null;
     if (b.item.photo) {
       photo = b.item.photo.cloneNode(false);
       photo.className = b.item.photo.className.replace(/resume-item__thumb/g, 'banner__photo');
       photo.removeAttribute('loading');
-      el.querySelector('.notification__body').appendChild(photo);
+      el.appendChild(photo);
     }
     bannerArea.appendChild(el);
 
