@@ -153,6 +153,11 @@
 .banner.is-visible {
   opacity: 1;
   transform: none;
+  pointer-events: auto;                /* tap the banner to close it */
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .banner__meta {

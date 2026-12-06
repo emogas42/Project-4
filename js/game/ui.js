@@ -56,14 +56,27 @@ LF.UI = (function () {
     el.getBoundingClientRect();          // let the start position apply first
     el.classList.add('is-visible');
 
-    timers.push(setTimeout(function () {
+    // closes by itself after a few seconds, or at once when tapped / clicked
+    var closed = false;
+    var autoClose = setTimeout(close, photo ? 4200 : 3200);
+    timers.push(autoClose);
+
+    function close() {
+      if (closed) return;
+      closed = true;
+      clearTimeout(autoClose);
       if (photo) flyToCollected(photo, b.item);
       el.classList.remove('is-visible');
       timers.push(setTimeout(function () {
         el.remove();
         next();
       }, 450));
-    }, photo ? 4200 : 3200));
+    }
+
+    el.addEventListener('pointerdown', function (e) {
+      e.preventDefault();               // no text selection / focus change while driving
+      close();
+    });
   }
 
   /* The banner photo fades and flies to its small copy in "Collected".
