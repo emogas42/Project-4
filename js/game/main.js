@@ -266,6 +266,7 @@
 
   function start() {
     reset();
+    if (LF.sound) LF.sound.play('start');
     state = 'running';
     el.start.hidden = true;
     el.pause.hidden = true;

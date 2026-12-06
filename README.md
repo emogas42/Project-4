@@ -1,7 +1,8 @@
 # Elmaddin Gasimov – Portfolio
 
 Personal portfolio website for **SITE 1101 – Principles of Information Systems**, ADA University.
-Live site (GitHub Pages): https://emogas42.github.io/InfoSystem-Project4.github.io/
+Live site (GitHub Pages): https://emogas42.github.io/Project-4/  
+Source code: https://github.com/emogas42/Project-4
 
 ## Pages
 | File | Content |
@@ -43,9 +44,9 @@ Open `index.html` in a browser, or serve the folder with any static server
 
 ## Publish on GitHub Pages
 ```
-git remote add origin https://github.com/emogas42/InfoSystem-Project4.github.io.git
+git remote add origin https://github.com/emogas42/Project-4.git
 git push -u origin main
 ```
 Then on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch →
 Branch: `main`, folder `/ (root)` → Save**. After a minute or two the site is live at the link above.
-All paths are relative, so the site works under the `/InfoSystem-Project4.github.io/` sub-path.
+All paths are relative, so the site works under the `/Project-4/` sub-path.

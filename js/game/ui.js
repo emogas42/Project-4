@@ -102,6 +102,7 @@ LF.UI = (function () {
 
     timers.push(setTimeout(function () {
       thumb.classList.remove('is-pending');
+      if (LF.sound) LF.sound.play('collect');   // the photo lands in "Collected"
       fly.remove();
       flying = flying.filter(function (f) { return f !== fly; });
     }, 750));
@@ -181,11 +182,12 @@ LF.UI = (function () {
 })();
 
 /* ==========================================================================
-   Sound effects – muted by default, toggled with the speaker button.
-   Files (Kenney CC0 interface sounds, renamed):
-     assets/sounds/checkpoint.ogg   assets/sounds/finish.ogg   assets/sounds/lost.ogg
-   An .mp3 with the same name is used where .ogg can't play (older iPhones).
-   Missing files are simply silent. Nothing is downloaded while muted.
+   Sound effects – on by default, toggled with the speaker button (the choice is
+   remembered). Files (Kenney CC0 interface sounds, renamed), in assets/sounds/:
+     start.ogg  checkpoint.ogg  collect.ogg  lost.ogg  finish.ogg  toggle.ogg
+   An .mp3 with the same name is used where .ogg can't play (older iPhones);
+   it is not there yet, so those browsers stay silent. Sounds only play after a tap
+   or key press (Start), as browsers require.
    ========================================================================== */
 LF.sound = (function () {
   'use strict';
@@ -210,15 +212,18 @@ LF.sound = (function () {
 
   function set(value) {
     on = value;
+    try { localStorage.setItem('lf-sound', on ? 'on' : 'off'); } catch (e) { /* private mode */ }
     btn.setAttribute('aria-pressed', String(on));
     btn.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
   }
 
   if (btn) {
-    set(false);
+    var saved = null;
+    try { saved = localStorage.getItem('lf-sound'); } catch (e) { /* private mode */ }
+    set(saved !== 'off');
     btn.addEventListener('click', function () {
       set(!on);
-      if (on) play('checkpoint');   // a short sample so you know it works
+      if (on) play('toggle');       // a short sample so you know it works
     });
   }
 

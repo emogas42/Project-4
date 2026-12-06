@@ -1,7 +1,7 @@
 # CLAUDE.md – Elmaddin Gasimov's portfolio (SITE 1101, Project 4)
 
 Personal portfolio for SITE 1101 (Principles of Information Systems), ADA University.
-Hosted on **GitHub Pages**: https://github.com/emogas42/InfoSystem-Project4.github.io
+Hosted on **GitHub Pages**: https://emogas42.github.io/Project-4/ (repo: https://github.com/emogas42/Project-4)
 
 Read this file before every task. These rules outrank convenience.
 
@@ -59,7 +59,7 @@ js/
     track.js        mat, black line (Catmull-Rom), line detection near current progress
     robot.js        EV3-style robot drawn in code; auto-forward, steering, slows off line
     checkpoints.js  reads the resume items from #resume-list in play.html (not hard-coded)
-    ui.js           banners, Collected list, summary; LF.sound (muted by default)
+    ui.js           banners, Collected list, summary; LF.sound (on by default, choice saved in localStorage)
     main.js         game loop, keyboard/touch/tilt input, camera, pause, finish/skip
 assets/
   img/other/        linkedinphoto.jpg (profile photo, used on Home); the large original .png
@@ -69,7 +69,7 @@ assets/
   img/play/         checkpoint photos (gta-yasamal, aspa-certificates, iydp-site-hero), also used on About
   img/projects/p1   p2   p3     project photos + video posters (poster-*.jpg, frames taken from the videos)
   video/p1  p2  p3              project videos (keep each file well under 100 MB)
-  sounds/           game sounds: checkpoint.ogg, finish.ogg, lost.ogg (+ .mp3 for older iPhones)
+  sounds/           game sounds (Kenney CC0, renamed): start, checkpoint, collect, lost, finish, toggle (.ogg)
   icons/            favicon, app icons (UI icons are inline SVG, not files)
 ```
 
@@ -187,13 +187,13 @@ background, rounded corners, soft depth. **Simple, calm, modern. Not flashy.**
   motion or when the list is off screen). GTA photo stays unblurred (owner's choice).
 - About (step 9): ASPA row in Education (two certificate photos), GTA photo in "Why IT",
   IYDP site screenshot in the IYDP website row, ASPA logo added to the floating logos (14 tiles).
-- Publishing: the owner pushes himself; Pages URL https://emogas42.github.io/InfoSystem-Project4.github.io/
+- Publishing: the owner pushes himself; Pages URL https://emogas42.github.io/Project-4/
 
 ## 6. Open questions (ask the owner before using)
-- Sound files are not downloaded yet (game is silent until they are added).
 - Checkpoint 5 says "Running my own handmade accessories brand ... since 2025"; About says
   the owner quit. Owner chose to keep Home as written; ask if the game text should match.
 - Project 3 has no photos: its cover and gallery use frames from its own videos.
-- Project 2: "Full description" is empty (the sheet shows the short text); no YouTube link
-  yet – a comment in projects.html marks where the embed goes.
+- Project 2: "Full description" is empty (the sheet shows the short text). YouTube video
+  added (i5em0Go1DGE).
+- Sounds are .ogg only (no .mp3 yet): older iPhones may stay silent.
 - No extra projects listed in MELUMATLARIM.md.
