@@ -184,9 +184,10 @@ LF.UI = (function () {
 /* ==========================================================================
    Sound effects – on by default, toggled with the speaker button (the choice is
    remembered). Files (Kenney CC0 interface sounds, renamed), in assets/sounds/:
-     start.ogg  checkpoint.ogg  collect.ogg  lost.ogg  finish.ogg  toggle.ogg
+     start.ogg  checkpoint.ogg  collect.ogg  lost.ogg  toggle.ogg
+     finish.mp3 ("success" sound from Pixabay / freesound_community)
    An .mp3 with the same name is used where .ogg can't play (older iPhones);
-   it is not there yet, so those browsers stay silent. Sounds only play after a tap
+   only finish has one, so there the other sounds stay silent. Sounds only play after a tap
    or key press (Start), as browsers require.
    ========================================================================== */
 LF.sound = (function () {
@@ -197,11 +198,12 @@ LF.sound = (function () {
   var cache = {};
   var probe = document.createElement('audio');
   var ext = probe.canPlayType && probe.canPlayType('audio/ogg; codecs="vorbis"') ? 'ogg' : 'mp3';
+  var MP3_ONLY = { finish: true };   // sounds that exist only as .mp3
 
   function play(name) {
     if (!on) return;
     if (!cache[name]) {
-      cache[name] = new Audio('assets/sounds/' + name + '.' + ext);
+      cache[name] = new Audio('assets/sounds/' + name + '.' + (MP3_ONLY[name] ? 'mp3' : ext));
       cache[name].preload = 'auto';
     }
     var a = cache[name].cloneNode();

@@ -29,7 +29,7 @@ js/game/             "Line Follower" game (track, robot, checkpoints, ui, main)
 assets/img/          profile photo, About photos and logos (about/), checkpoint photos (play/),
                      project photos (projects/p1..p3)
 assets/video/        project videos (p1..p3)
-assets/sounds/       game sounds (Kenney, CC0)
+assets/sounds/       game sounds (Kenney, CC0; finish.mp3: "success" by freesound_community, Pixabay)
 assets/icons/        favicon and icons
 ```
 

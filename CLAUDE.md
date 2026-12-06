@@ -69,7 +69,8 @@ assets/
   img/play/         checkpoint photos (gta-yasamal, aspa-certificates, iydp-site-hero), also used on About
   img/projects/p1   p2   p3     project photos + video posters (poster-*.jpg, frames taken from the videos)
   video/p1  p2  p3              project videos (keep each file well under 100 MB)
-  sounds/           game sounds (Kenney CC0, renamed): start, checkpoint, collect, lost, finish, toggle (.ogg)
+  sounds/           game sounds (Kenney CC0, renamed): start, checkpoint, collect, lost, toggle (.ogg);
+                    finish.mp3 = "success" sound (Pixabay, freesound_community)
   icons/            favicon, app icons (UI icons are inline SVG, not files)
 ```
 
